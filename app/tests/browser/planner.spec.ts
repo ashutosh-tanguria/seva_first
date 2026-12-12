@@ -8,5 +8,6 @@ test('loads the synthetic map and switches independent datasets', async ({ page 
   await expect(page.getByRole('img', { name: 'Schematic road network' })).toBeVisible();
   await page.getByLabel('Dataset').selectOption({ label: 'Hero / routing' });
   await expect(page.getByText(/hero-routing ·/)).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Evaluated 1 villages');
   expect(errors).toEqual([]);
 });

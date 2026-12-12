@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { datasets } from './datasets';
+import { baseline } from './domain/model';
+import { usePlannerJob } from './usePlannerJob';
 import './styles.css';
 
 function App() {
   const [index, setIndex] = useState(0);
   const { snapshot, version } = datasets[index];
+  const job = useMemo(() => ({ type: 'report', snapshot, tier: 'asv', threshold: 30, scenario: baseline, selected: [] } as const), [snapshot]);
+  const reply = usePlannerJob(job);
   const nodes = new Map(snapshot.nodes.map(node => [node.id, node]));
   return <>
     <header><strong>Readiness Atlas</strong> <span>Synthetic demonstration • Clinical distribution locked</span></header>
@@ -16,6 +20,7 @@ function App() {
         {datasets.map(({ label }, i) => <option key={label} value={i}>{label}</option>)}
       </select></label>
       <p>{snapshot.dataset_id} · {version} · As of {snapshot.as_of.slice(0, 10)}</p>
+      <p role="status">{reply?.type === 'report' ? `Evaluated ${reply.value.current.total_villages} villages` : reply?.type === 'error' ? reply.message : 'Calculating road access…'}</p>
       <svg viewBox="0 0 100 100" role="img" aria-label="Schematic road network">
         {snapshot.edges.map(edge => {
           const from = nodes.get(edge.from)!;
