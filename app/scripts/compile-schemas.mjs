@@ -1,0 +1,20 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+import standalone from 'ajv/dist/standalone/index.js';
+const read = async name => JSON.parse(await readFile(new URL(`../../schemas/${name}.schema.json`, import.meta.url)));
+const snapshot = await read('snapshot');
+const ajv = new Ajv2020({ allErrors: true, code: { esm: true, source: true } });
+addFormats(ajv);
+ajv.addSchema(snapshot, 'snapshot');
+ajv.addSchema(snapshot.properties.scenarios.items, 'scenario');
+ajv.addSchema(await read('manifest'), 'manifest');
+const source = standalone(ajv, { snapshotShape: 'snapshot', scenarioShape: 'scenario', manifestShape: 'manifest' });
+const imports = new Map();
+const statements = source.replace(/require\("([^"]+)"\)(\.default)?/g, (_match, path, defaultMember) => {
+  if (!imports.has(path)) imports.set(path, `dependency${imports.size}`);
+  const id = imports.get(path);
+  return defaultMember ? `(${id}.default?.default ?? ${id}.default)` : id;
+});
+const header = Array.from(imports, ([path, id]) => `import * as ${id} from ${JSON.stringify(path.endsWith('.js') ? path : path + '.js')};`).join('\n');
+await writeFile(new URL('../src/domain/shapes.generated.mjs', import.meta.url), header + '\n' + statements + '\n');

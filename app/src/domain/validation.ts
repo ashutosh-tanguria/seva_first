@@ -1,12 +1,6 @@
-import Ajv2020 from 'ajv/dist/2020.js';
-import addFormats from 'ajv-formats';
-import schema from '../../../schemas/snapshot.schema.json';
 import { capabilities, type Scenario, type Snapshot } from './model';
 
-const ajv = new Ajv2020({ allErrors: true });
-addFormats(ajv, { mode: 'full' });
-const structurallyValid = ajv.compile<Snapshot>(schema);
-const scenarioShape = ajv.compile(schema.properties.scenarios.items);
+import { scenarioShape, snapshotShape } from './shapes.generated.mjs';
 
 function uniqueIds(rows: readonly { id: string }[], name: string) {
   const ids = new Set(rows.map(row => row.id));
@@ -18,7 +12,7 @@ function uniqueIds(rows: readonly { id: string }[], name: string) {
 
 export function assertScenario(snapshot: Snapshot, scenario: Scenario) {
   if (!scenarioShape(scenario)) {
-    throw new Error(`Invalid scenario: ${ajv.errorsText(scenarioShape.errors)}`);
+    throw new Error(`Invalid scenario: ${scenarioShape.errors?.map(error => error.instancePath + ' ' + error.message).join(', ')}`);
   }
   const edges = new Set(snapshot.edges.map(edge => edge.id));
   const groups = new Set(snapshot.edges.map(edge => edge.risk_group).filter(Boolean));
@@ -34,8 +28,8 @@ export function assertScenario(snapshot: Snapshot, scenario: Scenario) {
 }
 
 export function validateSnapshot(value: unknown): Snapshot {
-  if (!structurallyValid(value)) {
-    throw new Error(`Invalid synthetic snapshot: ${ajv.errorsText(structurallyValid.errors)}`);
+  if (!snapshotShape(value)) {
+    throw new Error(`Invalid synthetic snapshot: ${snapshotShape.errors?.map(error => error.instancePath + ' ' + error.message).join(', ')}`);
   }
   const nodes = uniqueIds(value.nodes, 'Road nodes');
   uniqueIds(value.edges, 'Road edges');

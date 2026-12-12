@@ -9,3 +9,5 @@ __pycache__/
 !.env.example
 /reference/
 /.codex/
+
+/app/src/domain/shapes.generated.mjs

@@ -12,7 +12,7 @@
 | P00 | Complete | `npm install`, `npm run build`, `npm test` (8/8), `npm run test:browser` (2/2) | Chromium and Firefox production-shell smoke | |
 | P01 | Complete | `npm test` 64/64 including 46 frozen-result cases and full live oracle parity, `npm run build`, browser worker smoke 2/2 | TypeScript engine and browser worker | |
 | P02 | Complete | Production build and 64 engine tests passed; Playwright 9 passed, 1 duplicate evidence capture skipped | app/docs/evidence | Emulated mobile |
-| P03 | pending | | | |
+| P03 | Core gate passed | Production build and Playwright offline subset 4 passed, 2 Chromium-only cases skipped in Firefox | Browser actual server stop, cold reload, v1→v2, fallback, rollback | Additional storage and concurrency fault coverage in P05 |
 | P04 | pending | | | |
 | P05 | pending | | | |
 | P06 | pending | | | |

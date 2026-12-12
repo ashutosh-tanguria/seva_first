@@ -11,6 +11,9 @@ import { ScenarioLab } from './planner/ScenarioLab';
 import { ReportPanel } from './planner/ReportPanel';
 import { date, Icon, number, percent, scenarioLabel, statusLabels, tierDefaults, tierLabels, type IconName } from './planner/presentation';
 import { usePlannerJob } from './usePlannerJob';
+import { useOffline } from './offline/useOffline';
+import { useConnection } from './offline/connection';
+import { OfflinePage } from './offline/OfflinePage';
 import '@fontsource-variable/dm-sans/wght.css';
 import './styles.css';
 
@@ -24,7 +27,13 @@ type Dataset = (typeof datasets)[number];
 function App() {
   const [index, setIndex] = useState(0);
   const [tab, setTab] = useState<Tab>('map');
-  const dataset = datasets[index];
+  const offline = useOffline();
+  const connection = useConnection(offline.recover);
+  const seed = datasets[index];
+  const item = offline.packages[seed.snapshot.dataset_id];
+  const pack = item?.active;
+  const dataset = pack ? { label: seed.label, version: pack.manifest.version, snapshot: pack.snapshot } : seed;
+  if (location.pathname === '/offline') return <OfflinePage offline={offline} connection={connection} />;
   return <>
     <a className="skip" href="#main">Skip to planner</a>
     <div className="app-shell">
@@ -48,11 +57,11 @@ function App() {
         <header className="topbar">
           <span className="environment"><Icon name="map" size={16} /> Government planning <span>/</span> <strong>{tabs[tab]}</strong></span>
           <span className="topbar-right">
-            <span className="build-state"><Icon name="offline" size={15} /> Local preview · connectivity checker pending</span>
+            <a href="/offline" className="build-state connection-link"><Icon name="offline" size={15} /> {connection.label}</a>
             <span className="synthetic"><i /> Synthetic demonstration</span>
           </span>
         </header>
-        <Workspace key={dataset.snapshot.dataset_id} dataset={dataset} index={index} setIndex={setIndex} tab={tab} setTab={setTab} />
+        <Workspace key={`${dataset.snapshot.dataset_id}:${pack?.manifest.entries[0].sha256 ?? 'bundled'}`} dataset={dataset} index={index} setIndex={setIndex} tab={tab} setTab={setTab} />
       </div>
     </div>
   </>;
