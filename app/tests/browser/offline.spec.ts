@@ -65,6 +65,7 @@ test('E14–E20 real publisher restart, offline planner, interrupted sync, valid
     await expect(page.getByRole('heading', { name: 'B + C', exact: true })).toBeVisible();
     await page.getByRole('link', { name: /browser reports offline/i }).click();
     await expect(body).toContainText('Offline package ready');
+    await expect(page.locator('dl div').filter({ hasText: 'Last successful response' }).locator('dd')).not.toHaveText('—');
 
     await start(2);
     await page.route('**/api/snapshots/*.json', route => route.abort());

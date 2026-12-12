@@ -8,80 +8,80 @@
   "results": {
     "planner navigation and initial map": {
       "samples_ms": [
-        159,
-        167,
-        195,
-        217,
-        380
+        162,
+        193,
+        202,
+        238,
+        297
       ],
-      "p50_ms": 195,
-      "p95_ms": 380
+      "p50_ms": 202,
+      "p95_ms": 297
     },
     "village selection and directed route draw": {
       "samples_ms": [
-        83,
-        84,
+        77,
+        86,
         96,
-        105,
-        169
+        137,
+        148
       ],
       "p50_ms": 96,
-      "p95_ms": 169
+      "p95_ms": 148
     },
     "coverage worker threshold recalculation": {
       "samples_ms": [
-        122,
-        140,
-        150,
-        160,
-        198
+        113,
+        119,
+        130,
+        136,
+        155
       ],
-      "p50_ms": 150,
-      "p95_ms": 198
+      "p50_ms": 130,
+      "p95_ms": 155
     },
     "stockout simulation and comparison": {
       "samples_ms": [
-        53,
-        74,
-        77,
-        90,
-        122
+        67,
+        76,
+        78,
+        85,
+        94
       ],
-      "p50_ms": 77,
-      "p95_ms": 122
+      "p50_ms": 78,
+      "p95_ms": 94
     },
     "exact five-village optimization": {
       "samples_ms": [
-        92,
-        110,
-        112,
-        120,
-        130
+        91,
+        96,
+        100,
+        111,
+        135
       ],
-      "p50_ms": 112,
-      "p95_ms": 130
+      "p50_ms": 100,
+      "p95_ms": 135
     },
     "Atlas manifest/download/hash/semantic validation and save": {
       "samples_ms": [
-        129,
-        136,
-        142,
-        151,
-        181
+        126,
+        130,
+        146,
+        160,
+        187
       ],
-      "p50_ms": 142,
-      "p95_ms": 181
+      "p50_ms": 146,
+      "p95_ms": 187
     },
     "community mobile navigation and directory": {
       "samples_ms": [
-        96,
-        100,
-        102,
+        99,
+        108,
         110,
-        112
+        116,
+        117
       ],
-      "p50_ms": 102,
-      "p95_ms": 112
+      "p50_ms": 110,
+      "p95_ms": 117
     }
   }
 }

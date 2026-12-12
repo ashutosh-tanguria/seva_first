@@ -111,3 +111,29 @@ test('390 px planner has no horizontal overflow and supports keyboard list selec
   await expect(page.getByRole('complementary', { name: 'Village inspector' })).toContainText('Demo Village V10');
   await expect(page.getByText('Synthetic demonstration', { exact: true })).toBeVisible();
 });
+
+test('E10/E27 prints the staged report and exports the published and scenario facility states', async ({ page }) => {
+  await page.goto('/planner');
+  await page.getByLabel('Dataset', { exact: true }).selectOption('2');
+  await page.getByRole('button', { name: 'Scenario lab' }).click();
+  await page.getByLabel('Scenario preset').selectOption('f1-stockout');
+  await expect(page.getByText('5 → 2', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Reports', exact: true }).click();
+  const report = page.getByRole('region', { name: 'Coverage sensitivity' });
+  await expect(report).toContainText('F1 Stockout');
+  await expect(report).toContainText('SHA-256');
+  const downloading = page.waitForEvent('download');
+  await report.getByRole('button', { name: 'Facility CSV' }).click();
+  const file = await downloading;
+  const csv = await readFile((await file.path())!, 'utf8');
+  expect(csv).toContain('"sha256","provenance","scenario"');
+  expect(csv).toMatch(/"synthetic".*"f1-stockout".*"F1","Demo Hospital F1","antivenom","available","available","unavailable"/);
+  await page.evaluate(() => {
+    window.print = () => document.body.setAttribute('data-printed', 'yes');
+  });
+  await report.getByRole('button', { name: 'Print report' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');
+  await page.emulateMedia({ media: 'print' });
+  await expect(report).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Planning workspace' })).toBeHidden();
+});

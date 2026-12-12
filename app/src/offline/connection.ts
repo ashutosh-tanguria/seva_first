@@ -8,10 +8,18 @@ const labels: Record<State, string> = {
   unverified_response: 'Unexpected backend response', not_supported: 'Backend check unsupported',
 };
 
+const successKey = 'atlas:last-health-success';
+function savedSuccess() {
+  try {
+    const value = sessionStorage.getItem(successKey);
+    return value && Number.isFinite(Date.parse(value)) ? value : undefined;
+  } catch { return undefined; }
+}
+
 export function useConnection(onRecovery: () => void) {
   const [status, setStatus] = useState<State>('checking');
   const [result, setResult] = useState<ProbeResult>();
-  const [lastSuccess, setLastSuccess] = useState<string>();
+  const [lastSuccess, setLastSuccess] = useState(savedSuccess);
   const check = useRef(() => {});
   const recovery = useRef(onRecovery);
   recovery.current = onRecovery;
@@ -26,6 +34,7 @@ export function useConnection(onRecovery: () => void) {
       setResult(value);
       if (value.status === 'reachable' || value.status === 'reachable_slow') {
         setLastSuccess(value.checked_at);
+        try { sessionStorage.setItem(successKey, value.checked_at); } catch { /* session history is optional */ }
         failures = 0;
         if (previouslyFailed) recovery.current();
         previouslyFailed = false;
