@@ -20,5 +20,5 @@ export const datasets: readonly (DatasetVersion & { label: string })[] = inputs.
   if (manifest.dataset_id !== snapshot.dataset_id || manifest.mode !== snapshot.mode || manifest.as_of !== snapshot.as_of) {
     throw new Error(`Manifest identity differs from ${snapshot.dataset_id}`);
   }
-  return { label, snapshot, version: manifest.version };
+  return { label, snapshot, version: manifest.version, digest: manifest.entries[0].sha256, source: 'bundled fixture' };
 });

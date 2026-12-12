@@ -57,6 +57,8 @@ export interface Snapshot {
 export interface DatasetVersion {
   readonly snapshot: Snapshot;
   readonly version: number;
+  readonly digest?: string;
+  readonly source?: 'bundled fixture' | 'publisher package' | 'local synthetic publication';
 }
 
 const core = ['antivenom', 'trained_staff', 'emergency_24h', 'oxygen', 'airway_support', 'power', 'receiving'] as const;

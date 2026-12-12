@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
@@ -14,12 +14,7 @@ async function portForTest() {
   return address.port;
 }
 
-export async function installAtlas(page: Page) {
-  await page.goto('/offline');
-  await expect(page.getByRole('status').filter({ hasText: 'Backend reachable' })).toBeVisible();
-  await page.getByRole('button', { name: 'Download demo pack' }).click();
-  await expect(page.getByText('Offline package ready', { exact: true })).toBeVisible();
-}
+import { installAtlas } from './helpers';
 
 test('E14–E20 real publisher restart, offline planner, interrupted sync, validated update and rollback', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'Chromium exercises context-level airplane mode and real publisher restart.');

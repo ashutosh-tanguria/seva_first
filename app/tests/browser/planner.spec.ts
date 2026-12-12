@@ -80,7 +80,7 @@ test('runs nominal and robust optimization and exports a labelled planning repor
   await optimizer.getByRole('button', { name: 'Run exact model' }).click();
   await expect(optimizer.getByRole('heading', { name: 'B + C' })).toBeVisible();
   await expect(optimizer.getByText('15,000 residents', { exact: true })).toBeVisible();
-  await optimizer.getByRole('checkbox').check();
+  await optimizer.getByRole('checkbox', { name: 'Robust across all fixture scenarios' }).check();
   await optimizer.getByRole('button', { name: 'Run exact model' }).click();
   await expect(optimizer.getByRole('heading', { name: 'A + C' })).toBeVisible();
   await expect(optimizer.getByText('10,000 residents', { exact: true })).toBeVisible();

@@ -273,3 +273,28 @@ summary { cursor: pointer; }
   .offline-grid { grid-template-columns: 1fr; }
   .offline-packages .work-heading { align-items: flex-start; flex-direction: column; }
 }
+
+.workspace-links { display: flex; flex-direction: column; gap: .2rem; padding-block: .9rem; }
+.workspace-links a { display: flex; align-items: center; gap: .55rem; padding: .55rem .6rem; color: #e3eee3; font-size: .81rem; border-radius: 6px; text-decoration: none; }
+.workspace-links a:hover { background: #204740; }
+.registry-editor p { margin-block: .35rem; }
+.registry-editor details { margin-top: .75rem; }
+@media (max-width: 895px) {
+  .workspace-links { padding-block: 0; }
+}
+@media (max-width: 590px) {
+  .workspace-links { flex-direction: row; flex-wrap: wrap; }
+}
+
+.combination-comparison { grid-column: 1 / -1; }
+.combination-comparison p, .report-context p { margin-block: .35rem; }
+.report-context { margin: .7rem 0 1rem; }
+.report-context details { margin-top: .6rem; }
+.report-digest { overflow-wrap: anywhere; }
+@media print {
+  .print-planning .sidebar, .print-planning .topbar, .print-planning .skip,
+  .print-planning .content > :not(.printable-planning-report), .print-planning .export-actions { display: none !important; }
+  .print-planning .app-shell, .print-planning .content { display: block; padding: 0; margin: 0; }
+  .print-planning .printable-planning-report { border: 0; padding: 0; }
+  .print-planning .sensitivity-row { break-inside: avoid; }
+}

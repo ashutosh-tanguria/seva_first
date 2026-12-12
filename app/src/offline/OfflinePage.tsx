@@ -28,7 +28,7 @@ export function OfflinePage({ offline, connection }: { offline: Offline; connect
   return <div className="utility-shell">
     <header className="utility-top">
       <a className="brand" href="/planner"><span className="brand-mark"><Icon name="logo" size={22} /></span><strong>Readiness Atlas</strong></a>
-      <a href="/planner">Planner</a><span className="synthetic"><i /> Synthetic demonstration</span>
+      <a href="/community">Community</a><span className="synthetic"><i /> Synthetic demonstration</span>
     </header>
     <main className="utility-content" id="main">
       <span className="eyebrow">Local reliability</span>

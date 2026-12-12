@@ -10,6 +10,8 @@ export interface OptimizationOptions {
   readonly scenarios?: readonly Scenario[];
   readonly robust?: boolean;
   readonly minPriorityPopulation?: number;
+  readonly candidateIds?: readonly string[];
+  readonly includeComparison?: boolean;
 }
 
 export type OptimizationResult =
@@ -19,11 +21,15 @@ export type OptimizationResult =
     selected_candidates: string[]; cost_units: number; evaluated_combinations: number; feasible_combinations: number;
     scenarios: { id: string; baseline_population: number; covered_population: number; additional_population: number; covered_villages: string[] }[];
     worst_case_population: number;
+    comparison?: {
+      alternatives: { ids: string[]; population: number; additional: number; cost: number }[];
+      byScenario: { id: string; uncovered: string[]; overlapping: string[]; priorityPopulation: number }[];
+    };
   };
 
 export function optimize(snapshot: Snapshot, options: OptimizationOptions): OptimizationResult {
-  const { tier, threshold, k, budget, robust = false, minPriorityPopulation = 0, scenarios = [baseline] } = options;
-  const candidates = [...(snapshot.candidates ?? [])].filter(candidate => candidate.feasible).sort((a, b) => compareIds(a.id, b.id));
+  const { tier, threshold, k, budget, robust = false, minPriorityPopulation = 0, scenarios = [baseline], candidateIds, includeComparison = false } = options;
+  const candidates = [...(snapshot.candidates ?? [])].filter(candidate => candidate.feasible && (candidateIds === undefined || candidateIds.includes(candidate.id))).sort((a, b) => compareIds(a.id, b.id));
   if (!Number.isInteger(k) || k < 0 || k > 15 || candidates.length > 15) throw new Error('Exact demo limit is 15 feasible upgrades and k from 0 to 15');
   if (scenarios.length < 1 || scenarios.length > 12 || (!robust && scenarios.length !== 1)) throw new Error('Select one scenario, or 1–12 in robust mode');
   if ([budget ?? 0, minPriorityPopulation].some(value => !Number.isSafeInteger(value) || value < 0)) {
@@ -57,6 +63,7 @@ export function optimize(snapshot: Snapshot, options: OptimizationOptions): Opti
 
   type Choice = { ids: string[]; cost: number; sets: bigint[]; coverage: number[]; worst: number; gain: bigint };
   let winner: Choice | undefined;
+  const ranked: Choice[] = [];
   let evaluated = 0;
   let feasible = 0;
   function better(choice: Choice, current: Choice) {
@@ -73,6 +80,11 @@ export function optimize(snapshot: Snapshot, options: OptimizationOptions): Opti
       const gain = coverage.reduce((sum, covered, i) => sum + BigInt(covered - cases[i].baselinePopulation), 0n);
       const choice = { ids, cost, sets, coverage, worst: Math.min(...coverage), gain };
       if (!winner || better(choice, winner)) winner = choice;
+      if (includeComparison) {
+        const aheadOf = ranked.findIndex(other => better(choice, other));
+        ranked.splice(aheadOf === -1 ? ranked.length : aheadOf, 0, choice);
+        if (ranked.length > 6) ranked.pop();
+      }
     }
     if (ids.length >= k) return;
     for (let i = start; i < candidates.length; i++) {
@@ -87,6 +99,20 @@ export function optimize(snapshot: Snapshot, options: OptimizationOptions): Opti
   return {
     status: 'optimal', method: 'exact_enumeration', robust, selected_candidates: best.ids, cost_units: best.cost,
     evaluated_combinations: evaluated, feasible_combinations: feasible, worst_case_population: best.worst,
+    ...(includeComparison ? { comparison: {
+      alternatives: ranked.filter(choice => choice !== best).map(choice => ({
+        ids: choice.ids, population: choice.worst, cost: choice.cost,
+        additional: Math.min(...choice.coverage.map((population, i) => population - cases[i].baselinePopulation)),
+      })),
+      byScenario: cases.map((entry, index) => {
+        const chosen = candidates.flatMap((candidate, i) => best.ids.includes(candidate.id) ? [entry.masks[i] & ~entry.baseline] : []);
+        return { id: entry.id,
+          uncovered: villages.filter(village => !(best.sets[index] & bits.get(village.id)!)).map(village => village.id),
+          overlapping: villages.filter(village => chosen.filter(mask => mask & bits.get(village.id)!).length > 1).map(village => village.id),
+          priorityPopulation: population(best.sets[index] & priorityMask),
+        };
+      }),
+    } } : {}),
     scenarios: cases.map((item, index) => ({
       id: item.id,
       baseline_population: item.baselinePopulation,

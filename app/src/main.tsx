@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { datasets } from './datasets';
 import { baseline, type AccessStatus, type Scenario, type Tier } from './domain/model';
+import type { OptimizationResult } from './domain/optimization';
 import type { ReportJob } from './domain/planner.worker';
 import { eligibility } from './domain/readiness';
 import { Inspector, type Report } from './planner/Inspector';
@@ -14,6 +15,9 @@ import { usePlannerJob } from './usePlannerJob';
 import { useOffline } from './offline/useOffline';
 import { useConnection } from './offline/connection';
 import { OfflinePage } from './offline/OfflinePage';
+import { Community } from './community/Community';
+import { RegistryEditor } from './planner/RegistryEditor';
+import type { Installed } from './offline/store';
 import '@fontsource-variable/dm-sans/wght.css';
 import './styles.css';
 
@@ -32,7 +36,9 @@ function App() {
   const seed = datasets[index];
   const item = offline.packages[seed.snapshot.dataset_id];
   const pack = item?.active;
-  const dataset = pack ? { label: seed.label, version: pack.manifest.version, snapshot: pack.snapshot } : seed;
+  const dataset: Dataset = pack ? { label: seed.label, version: pack.manifest.version, snapshot: pack.snapshot,
+    digest: pack.manifest.entries[0].sha256, source: item.usingLocal ? 'local synthetic publication' : 'publisher package' } : seed;
+  if (location.pathname === '/community') return <Community offline={offline} connection={connection} />;
   if (location.pathname === '/offline') return <OfflinePage offline={offline} connection={connection} />;
   return <>
     <a className="skip" href="#main">Skip to planner</a>
@@ -51,6 +57,10 @@ function App() {
               </button>)}
           </nav>
         </div>
+        <div className="workspace-links">
+          <a href="/community"><Icon name="villages" size={16} />Community</a>
+          <a href="/offline"><Icon name="offline" size={16} />Offline packages</a>
+        </div>
         <div className="release-note"><Icon name="lock" size={16} /><div><strong>Clinical distribution locked</strong><br />Local exhibition build</div></div>
       </aside>
       <div className="workspace">
@@ -61,7 +71,7 @@ function App() {
             <span className="synthetic"><i /> Synthetic demonstration</span>
           </span>
         </header>
-        <Workspace key={`${dataset.snapshot.dataset_id}:${pack?.manifest.entries[0].sha256 ?? 'bundled'}`} dataset={dataset} index={index} setIndex={setIndex} tab={tab} setTab={setTab} />
+        <Workspace key={`${dataset.snapshot.dataset_id}:${pack?.manifest.entries[0].sha256 ?? 'bundled'}`} dataset={dataset} index={index} setIndex={setIndex} tab={tab} setTab={setTab} installed={item} notify={offline.notify} />
       </div>
     </div>
   </>;
@@ -86,14 +96,15 @@ function Stats({ report, facilities }: { report: Report | null; facilities: numb
   </div>;
 }
 
-function Workspace({ dataset, index, setIndex, tab, setTab }: {
-  dataset: Dataset; index: number; setIndex: (index: number) => void; tab: Tab; setTab: (tab: Tab) => void;
+function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify }: {
+  dataset: Dataset; index: number; setIndex: (index: number) => void; tab: Tab; setTab: (tab: Tab) => void; installed?: Installed; notify: () => Promise<void>;
 }) {
   const { snapshot, version } = dataset;
   const [tier, setTier] = useState<Tier>('asv');
   const [limit, setLimit] = useState(30);
   const [limitInput, setLimitInput] = useState('30');
   const [scenario, setScenario] = useState<Scenario>(baseline);
+  const [optimization, setOptimization] = useState<Extract<OptimizationResult, { status: 'optimal' }>>();
   const [upgrades, setUpgrades] = useState<readonly string[]>([]);
   const [selection, setSelection] = useState<Selection>({ kind: 'village', id: snapshot.villages[0].id });
   const [routeId, setRouteId] = useState<string>();
@@ -107,12 +118,15 @@ function Workspace({ dataset, index, setIndex, tab, setTab }: {
   }), [snapshot, tier, limit, scenario, upgrades]);
   const reply = usePlannerJob(job);
   const report = reply?.type === 'report' ? reply.value : null;
+  const editedFacility = tab === 'facilities' && selection.kind === 'facility'
+    ? snapshot.facilities.find(facility => facility.id === selection.id) : undefined;
   const activeRow = selection.kind === 'village' ? report?.current.rows.find(row => row.village_id === selection.id) : undefined;
   const route = activeRow?.routes.find(item => item.facility_id === routeId && item.eligibility !== 'ineligible')
     ?? activeRow?.nearest_confirmed ?? activeRow?.nearest_potential ?? undefined;
 
   function changeLimit(value: number) {
     setLimit(value);
+    setOptimization(undefined);
     setLimitInput(String(value));
   }
   function submitLimit(event: FormEvent) {
@@ -127,6 +141,7 @@ function Workspace({ dataset, index, setIndex, tab, setTab }: {
   function selectScenario(value: Scenario) {
     setScenario(value);
     setUpgrades([]);
+    setOptimization(undefined);
     setRouteId(undefined);
   }
 
@@ -134,7 +149,7 @@ function Workspace({ dataset, index, setIndex, tab, setTab }: {
     <div className="page-title">
       <div><span className="eyebrow"><span className="signal-dot" /> {hypothetical ? 'Hypothetical planning' : 'Baseline analysis'}</span>
         <h1>{tab === 'map' ? 'Referral readiness map' : tabs[tab]}</h1>
-        <p>Snapshot {snapshot.dataset_id} · v{version} <span>·</span> As of {date.format(new Date(snapshot.as_of))} (UTC)</p></div>
+        <p>Snapshot {snapshot.dataset_id} · v{version} <span>·</span> As of {date.format(new Date(snapshot.as_of))} (UTC) · {dataset.source}</p></div>
       <label className="dataset-field">Dataset<select aria-label="Dataset" value={index} onChange={event => setIndex(Number(event.target.value))}>
         {datasets.map(({ label }, i) => <option key={label} value={i}>{label}</option>)}
       </select></label>
@@ -167,8 +182,8 @@ function Workspace({ dataset, index, setIndex, tab, setTab }: {
     <Stats report={report} facilities={snapshot.facilities.length} />
     {tab === 'scenarios' && <ScenarioLab snapshot={snapshot} scenario={scenario} report={report} change={selectScenario} />}
     {tab === 'optimize' && <OptimizationPanel key={`${tier}:${limit}:${scenario.id}`} snapshot={snapshot} tier={tier} threshold={limit} scenario={scenario}
-      apply={(next, selected) => { setScenario(next); setUpgrades(selected); setTab('map'); }} />}
-    {tab === 'reports' && report && <ReportPanel dataset={dataset} scenario={scenario} report={report} setLimit={changeLimit} exports />}
+      apply={(next, selected, review) => { setScenario(next); setUpgrades(selected); setOptimization(review); setTab('map'); }} />}
+    {tab === 'reports' && report && <ReportPanel dataset={dataset} scenario={scenario} report={report} setLimit={changeLimit} optimization={optimization} exports />}
     {reply?.type === 'error' && <p role="alert" className="error loader">{reply.message}</p>}
     {!reply && <p role="status" className="loader">Calculating directed road access…</p>}
     {report && <div className="map-layout">
@@ -199,6 +214,7 @@ function Workspace({ dataset, index, setIndex, tab, setTab }: {
       </section>
       <Inspector snapshot={snapshot} report={report} selection={selection} route={route} selectRoute={setRouteId} published={tab === 'facilities'} manageScenarios={() => setTab('scenarios')} />
     </div>}
+    {editedFacility && <RegistryEditor key={editedFacility.id} facility={editedFacility} item={installed} notify={notify} />}
     {tab === 'map' && report && <ReportPanel dataset={dataset} scenario={scenario} report={report} setLimit={changeLimit} />}
     <footer className="workspace-foot"><Icon name="lock" size={15} /> Clinical distribution locked · Synthetic data and schematic roads for planning only.</footer>
   </main>;

@@ -13,6 +13,6 @@
 | P01 | Complete | `npm test` 64/64 including 46 frozen-result cases and full live oracle parity, `npm run build`, browser worker smoke 2/2 | TypeScript engine and browser worker | |
 | P02 | Complete | Production build and 64 engine tests passed; Playwright 9 passed, 1 duplicate evidence capture skipped | app/docs/evidence | Emulated mobile |
 | P03 | Core gate passed | Production build and Playwright offline subset 4 passed, 2 Chromium-only cases skipped in Firefox | Browser actual server stop, cold reload, v1→v2, fallback, rollback | Additional storage and concurrency fault coverage in P05 |
-| P04 | pending | | | |
+| P04 | Core gate passed | Production build, 4 focused community/editor and 8 planner browser cases passed; A4 and A5 offline print PDFs inspected | app/docs/evidence | Bengali and clinical wording review required for distribution |
 | P05 | pending | | | |
 | P06 | pending | | | |
