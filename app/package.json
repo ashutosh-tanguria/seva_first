@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22.12 <23"},
+  "engines": {
+    "node": ">=22.12 <23"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
@@ -13,6 +15,7 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "5.2.8",
     "ajv": "8.18.0",
     "ajv-formats": "3.0.1",
     "react": "19.3.1",
