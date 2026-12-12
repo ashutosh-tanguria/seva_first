@@ -298,3 +298,9 @@ summary { cursor: pointer; }
   .print-planning .printable-planning-report { border: 0; padding: 0; }
   .print-planning .sensitivity-row { break-inside: avoid; }
 }
+.evidence-section p { margin-block: .55rem; }
+.evidence-section { margin-bottom: 1rem; }
+.evidence-section li { margin-block: .32rem; }
+.utility-top { position: sticky; top: 0; z-index: 4; }
+.demo-reset { margin-top: .9rem; }
+.demo-reset p { margin: .55rem 0; }

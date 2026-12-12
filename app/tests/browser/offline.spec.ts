@@ -16,7 +16,7 @@ async function portForTest() {
 
 import { installAtlas } from './helpers';
 
-test('E14–E20 real publisher restart, offline planner, interrupted sync, validated update and rollback', async ({ page, context, browserName }) => {
+test('E14–E20 real publisher restart, offline planner, interrupted sync, validated update and rollback', async ({ page, context, browserName }, testInfo) => {
   test.skip(browserName !== 'chromium', 'Chromium exercises context-level airplane mode and real publisher restart.');
   const port = await portForTest();
   const origin = `http://127.0.0.1:${port}`;
@@ -35,6 +35,8 @@ test('E14–E20 real publisher restart, offline planner, interrupted sync, valid
     await exited;
   }
   const body = page.locator('body');
+  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence' : testInfo.outputPath();
+  await page.setViewportSize({ width: 1440, height: 900 });
   try {
     await start(1);
     await page.goto(origin + '/offline');
@@ -42,15 +44,25 @@ test('E14–E20 real publisher restart, offline planner, interrupted sync, valid
     await page.getByRole('button', { name: 'Download demo pack' }).click();
     await expect(body).toContainText('Offline package ready');
     await expect(body).toContainText('atlas-45 · v1');
+    const v1Manifest = await (await page.request.get(origin + '/api/datasets/atlas-45/manifest')).json();
     await stop();
     await page.getByRole('button', { name: 'Check backend' }).click();
     await expect(body).toContainText('Backend unreachable');
+    await page.screenshot({ path: `${evidence}/network-outage.png` });
     await expect(body).toContainText('Offline package ready');
     await context.setOffline(true);
     await page.goto(origin + '/planner');
     await expect(page.getByRole('group', { name: 'Schematic road network' })).toBeVisible();
     await page.getByRole('button', { name: '45 min', exact: true }).click();
     await expect(page.getByRole('button', { name: '45 min', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByLabel('Dataset', { exact: true }).selectOption('2');
+    await page.getByRole('button', { name: 'Scenario lab' }).click();
+    await page.getByLabel('Scenario preset').selectOption('f1-stockout');
+    await expect(page.getByText('5 → 2', { exact: true })).toBeVisible();
+    await page.getByLabel('Dataset', { exact: true }).selectOption('3');
+    await page.getByRole('button', { name: 'Optimizer' }).click();
+    await page.getByRole('button', { name: 'Run exact model' }).click();
+    await expect(page.getByRole('heading', { name: 'B + C', exact: true })).toBeVisible();
     await page.getByRole('link', { name: /browser reports offline/i }).click();
     await expect(body).toContainText('Offline package ready');
 
@@ -69,8 +81,32 @@ test('E14–E20 real publisher restart, offline planner, interrupted sync, valid
     await page.unroute('**/api/snapshots/*.json');
     await page.getByRole('button', { name: 'Check and sync package' }).click();
     await expect(body).toContainText('atlas-45 · v2');
+    await page.screenshot({ path: `${evidence}/network-recovered-v2.png` });
     await page.getByRole('button', { name: 'Use previous publisher version' }).click();
     await expect(body).toContainText('atlas-45 · v1 · Publisher rollback');
+    await page.getByRole('button', { name: 'Check and sync package' }).click();
+    await expect(body).toContainText('atlas-45 · v2');
+    await page.route('**/api/datasets/atlas-45/manifest', route => route.fulfill({ json: v1Manifest }));
+    await page.getByRole('button', { name: 'Check and sync package' }).click();
+    await expect(page.getByRole('alert')).toContainText('version regressed');
+    await expect(body).toContainText('atlas-45 · v2');
+    await page.unroute('**/api/datasets/atlas-45/manifest');
+    await page.evaluate(() => new Promise<void>((resolve, reject) => {
+      const open = indexedDB.open('readiness-v1', 1);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const tx = db.transaction('directory', 'readwrite');
+        const store = tx.objectStore('directory');
+        const request = store.get('atlas-45');
+        request.onsuccess = () => store.put({ ...request.result, remote: { ...request.result.remote, content: '{}' } }, 'atlas-45');
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onabort = () => { db.close(); reject(tx.error); };
+      };
+    }));
+    await page.reload();
+    await expect(page.getByRole('alert')).toContainText('A saved package failed validation');
+    await expect(body).toContainText('atlas-45 · v1');
     await page.getByRole('button', { name: 'Check and sync package' }).click();
     await expect(body).toContainText('atlas-45 · v2');
   } finally {

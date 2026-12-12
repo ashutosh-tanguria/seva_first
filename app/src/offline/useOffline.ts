@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { datasets } from '../datasets';
-import { activateRemote, installed, mutateSlot, rollback, type Installed } from './store';
+import { activateRemote, digest, installed, mutateSlot, resetWorkspace, rollback, type Installed } from './store';
 import { fetchPackage, maxBackupBytes, verify, type Backup } from './package';
 
 const ids = datasets.map(item => item.snapshot.dataset_id);
@@ -13,7 +13,6 @@ export function useOffline() {
   const [storage, setStorage] = useState('Checking browser storage…');
   const [storageFailed, setStorageFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const [shell, setShell] = useState('Checking offline shell…');
   const [shellReady, setShellReady] = useState(false);
   const [waiting, setWaiting] = useState<ServiceWorker>();
@@ -110,7 +109,6 @@ export function useOffline() {
     void navigator.serviceWorker.register('/sw.js').then(value => {
       if (disposed) return;
       reg = value;
-      setRegistration(value);
       if (value.waiting) setWaiting(value.waiting);
       pending = Boolean(navigator.serviceWorker.controller);
       value.addEventListener('updatefound', updateFound);
@@ -183,14 +181,45 @@ export function useOffline() {
 
   return { packages, status, storage, storageFailed, loaded, shell, shellReady, waiting, changed,
     updateShell: () => waiting?.postMessage('activate-reviewed-update'),
-    repairShell: async () => {
-      try {
-        await registration?.unregister();
-        window.location.reload();
-      } catch (error) { setStatus({ error: messageOf(error) }); }
-    },
+    repairShell: () => run(async () => {
+      const controller = navigator.serviceWorker.controller;
+      if (!controller) throw new Error('The offline shell is unavailable. Open the production app while connected.');
+      await new Promise<void>((resolve, reject) => {
+        const pipe = new MessageChannel();
+        const timer = window.setTimeout(() => { pipe.port1.close(); reject(new Error('Offline shell repair timed out.')); }, 8000);
+        pipe.port1.onmessage = ({ data }) => {
+          clearTimeout(timer);
+          pipe.port1.close();
+          if (data === true) resolve();
+          else reject(new Error('Offline shell repair requires the matching local build and a reachable backend.'));
+        };
+        controller.postMessage('repair-shell', [pipe.port2]);
+      });
+      setShellReady(true);
+      setShell('Offline shell ready');
+      return 'Offline shell repaired.';
+    }),
     sync, recover, restore, notify,
+    reset: () => run(async () => {
+      await resetWorkspace();
+      try {
+        localStorage.removeItem('atlas:village');
+        localStorage.removeItem('atlas:language');
+      } catch { /* optional browser preferences */ }
+      return 'Local packages, drafts and publication history cleared. Download the demo pack to start again.';
+    }),
     rollback: (id: string) => run(async () => { await rollback(id); return 'Previous publisher version restored.'; }),
+    restoreLocalRevision: (id: string) => run(async () => {
+      const previous = (await installed(id)).localPrevious;
+      if (!previous) throw new Error('No validated previous local publication.');
+      await mutateSlot(id, slot => {
+        if (digest(slot.localPrevious) !== digest(previous) || slot.localPrevious?.manifest.version !== previous.manifest.version) {
+          throw new Error('Local publication changed in another tab.');
+        }
+        return { ...slot, local: slot.localPrevious, localPrevious: slot.local, useLocal: true };
+      });
+      return `Previous local publication v${previous.manifest.version} restored.`;
+    }),
     switchSource: (id: string, useLocal: boolean) => run(async () => {
       await mutateSlot(id, slot => ({ ...slot, useLocal }));
       return useLocal ? 'Local synthetic publication selected.' : 'Publisher package selected.';

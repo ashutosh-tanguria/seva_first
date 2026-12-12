@@ -194,7 +194,7 @@ function Card({ village, entries, language, paper, published, version, digest, l
           })}</div>
         </div>)}
       </section>)}
-      <footer>{languages.map(lang => <p key={lang} lang={lang}>{textFor(lang, 'cached')} {textFor(lang, 'noContact')}</p>)}
+      <footer>{languages.map(lang => <p key={lang} lang={lang}>{textFor(lang, 'cached')} {textFor(lang, 'noContact')} {textFor(lang, 'directoryHelp')}</p>)}
         <small>SHA-256 {digest.slice(0, 16)} · {i + 1}/{pages.length}</small>
       </footer>
     </article>)}

@@ -65,6 +65,16 @@ export async function changeValue<T>(key: string, change: (previous: T | undefin
   });
 }
 
+export async function resetWorkspace() {
+  const db = await database();
+  return new Promise<void>((resolve, reject) => {
+    const tx = db.transaction('directory', 'readwrite');
+    tx.objectStore('directory').clear();
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error ?? new Error('The local reset was interrupted.'));
+  });
+}
+
 export function mutateSlot(id: string, change: (slot: Slot) => Slot) {
   return changeValue<Slot>(id, slot => change(slot ?? {}));
 }
@@ -82,22 +92,36 @@ export async function installed(id: string): Promise<Installed> {
     rolledBack: Boolean(slot.rolledBack || (!remote && previous)), audit: slot.audit ?? [] };
 }
 
+const samePackage = (a?: StoredPackage, b?: StoredPackage) =>
+  a?.manifest?.version === b?.manifest?.version && digest(a) === digest(b);
+const payload = ({ manifest, content, syncedAt }: ReadyPackage): StoredPackage => ({ manifest, content, syncedAt });
+
 export async function activateRemote(pack: ReadyPackage) {
   const id = pack.manifest.dataset_id;
   const next = { version: pack.manifest.version, digest: digest(pack)! };
-  // Verify the retained checkpoint outside the transaction and compare its identity on write.
-  const before = await installed(id);
-  return mutateSlot(id, slot => {
-    if (slot.highest && next.version < slot.highest.version) throw new Error('Publisher version regressed. Existing package retained.');
-    if (slot.highest && next.version === slot.highest.version && next.digest !== slot.highest.digest) {
-      throw new Error('Publisher version conflicts with a previously validated digest.');
+  const moved = new Error('Publisher packages changed during synchronization.');
+  // Validate the retained copy outside the IDB transaction. If a tab moves a
+  // validated pointer while this read is in flight, read and validate it again.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const before = await readValue<Slot>(id) ?? {};
+    const copies = await Promise.allSettled([before.remote, before.previous].map(saved => saved ? verify(saved, id) : undefined));
+    const valid = copies.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
+    try {
+      return await mutateSlot(id, slot => {
+        if (slot.highest && next.version < slot.highest.version) throw new Error('Publisher version regressed. Existing package retained.');
+        if (slot.highest && next.version === slot.highest.version && next.digest !== slot.highest.digest) {
+          throw new Error('Publisher version conflicts with a previously validated digest.');
+        }
+        if (!samePackage(before.remote, slot.remote) || !samePackage(before.previous, slot.previous)) throw moved;
+        if (copies[0].status === 'fulfilled' && copies[0].value && samePackage(pack, slot.remote) && !slot.rolledBack) return slot;
+        const retained = valid.find(saved => !samePackage(saved, pack));
+        return { ...slot, remote: payload(pack), previous: retained ? payload(retained) : undefined, highest: next, rolledBack: false };
+      });
+    } catch (error) {
+      if (error !== moved) throw error;
     }
-    if (before.remote && next.version === slot.remote?.manifest.version && next.digest === digest(slot.remote) && !slot.rolledBack) return slot;
-    const previous = slot.rolledBack || next.version === slot.highest?.version
-      ? slot.previous : digest(before.remote) === digest(slot.remote) && before.remote ? slot.remote : slot.previous;
-    const { manifest, content, syncedAt } = pack;
-    return { ...slot, remote: { manifest, content, syncedAt }, previous, highest: next, rolledBack: false };
-  });
+  }
+  throw moved;
 }
 
 export async function rollback(id: string) {

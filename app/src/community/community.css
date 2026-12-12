@@ -11,10 +11,10 @@
 .community-alert { display: flex; align-items: flex-start; gap: .7rem; background: #faf0da; border: 1px solid #d7bb80; border-left: 4px solid #a26122; padding: .9rem 1rem; border-radius: 7px; color: #442e1e; }
 .community-alert svg { flex: none; margin-top: 1px; }
 .community-alert p { margin: .22rem 0 0; }
-.community-links { display: flex; gap: .45rem 1.3rem; flex-wrap: wrap; padding: .65rem 0; }
+.community-links { display: flex; gap: .15rem 1.3rem; flex-wrap: wrap; justify-content: flex-start; padding: .55rem 0; }
 .community-links a { display: flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: .22em; }
 .community-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
-.community-directory, .community-details { padding: 1.05rem; scroll-margin-top: 1rem; }
+.community-directory, .community-details { padding: 1.05rem; scroll-margin-top: 5.5rem; }
 .community-details h2, .community-directory h2 { margin: 0; font-size: 1.12rem; }
 .community-section-title { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
 .community-details p { margin: .55rem 0; }

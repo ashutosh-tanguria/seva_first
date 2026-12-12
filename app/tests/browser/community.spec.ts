@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { installAtlas } from './helpers';
 
-test('E13/E23–E26 manual mobile directory, Bengali card, offline printing and planning isolation', async ({ page, context, browserName }) => {
+test('E13/E23–E26 manual mobile directory, Bengali card, offline printing and planning isolation', async ({ page, context, browserName }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await context.clearPermissions();
   await installAtlas(page);
@@ -47,11 +47,12 @@ test('E13/E23–E26 manual mobile directory, Bengali card, offline printing and 
   await expect(page.locator('.card-watermark')).toHaveCount(2);
   await page.evaluate(() => document.fonts.ready);
   if (browserName === 'chromium') {
-    await mkdir('docs/evidence', { recursive: true });
-    await page.pdf({ path: 'docs/evidence/village-card-a4.pdf', preferCSSPageSize: true });
+    const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence' : testInfo.outputPath();
+    await mkdir(evidence, { recursive: true });
+    await page.pdf({ path: `${evidence}/village-card-a4.pdf`, preferCSSPageSize: true });
     await page.getByLabel('কাগজের মাপ').selectOption('A5');
     await expect(page.locator('.card-watermark')).toHaveCount(4);
-    await page.pdf({ path: 'docs/evidence/village-card-a5.pdf', preferCSSPageSize: true });
+    await page.pdf({ path: `${evidence}/village-card-a5.pdf`, preferCSSPageSize: true });
     await context.setOffline(false);
   }
   expect(external).toEqual([]);

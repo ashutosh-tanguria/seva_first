@@ -18,9 +18,13 @@ export default defineConfig({
         .map(entry => '/' + relative(fileURLToPath(dist), resolve(entry.parentPath, entry.name)))
         .sort();
       const worker = await readFile(new URL('./server/sw-source.mjs', import.meta.url), 'utf8');
-      const hash = createHash('sha256').update(worker);
-      for (const path of assets) hash.update(await readFile(new URL('.' + path, dist)));
-      await writeFile(new URL('sw.js', dist), `const BUILD = "${hash.digest('hex').slice(0, 16)}";\nconst ASSETS = ${JSON.stringify(assets)};\n${worker}`);
+      const entries = await Promise.all(assets.map(async path => {
+        const digest = createHash('sha256').update(await readFile(new URL('.' + path, dist))).digest('base64');
+        return [path, 'sha256-' + digest];
+      }));
+      const integrity = JSON.stringify(Object.fromEntries(entries));
+      const build = createHash('sha256').update(worker).update(integrity).digest('hex').slice(0, 16);
+      await writeFile(new URL('sw.js', dist), `const BUILD = "${build}";\nconst INTEGRITY = ${integrity};\n${worker}`);
     },
   }],
 });

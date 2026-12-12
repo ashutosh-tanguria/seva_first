@@ -11,6 +11,7 @@ function stamp(value?: string) {
 export function OfflinePage({ offline, connection }: { offline: Offline; connection: ReturnType<typeof useConnection> }) {
   const [datasetId, setDatasetId] = useState('atlas-45');
   const [installing, setInstalling] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
   const item = offline.packages[datasetId];
   const active = item?.active;
   const busy = Boolean(offline.status.busy);
@@ -85,10 +86,17 @@ export function OfflinePage({ offline, connection }: { offline: Offline; connect
           <label className="button subtle file-button">Import publisher backup<input aria-label="Import publisher backup" type="file" accept=".json" disabled={busy || offline.storageFailed}
             onChange={event => { const file = event.target.files?.[0]; if (file) void offline.restore(file, datasetId); event.target.value = ''; }} /></label>
           {item?.previous && !item.usingLocal && <button className="button subtle" disabled={busy} onClick={() => void offline.rollback(datasetId)}>Use previous publisher version</button>}
+          {item?.localPrevious && item.usingLocal && <button className="button subtle" disabled={busy} onClick={() => void offline.restoreLocalRevision(datasetId)}>
+            Use previous local publication</button>}
           {item?.local && item.remote && <button className="button subtle" disabled={busy} onClick={() => void offline.switchSource(datasetId, !item.usingLocal)}>
             {item.usingLocal ? 'Use publisher package' : 'Use local publication'}</button>}
         </div>
       </section>
+      <details className="panel work-panel demo-reset" open={resetOpen} onToggle={event => setResetOpen(event.currentTarget.open)}>
+        <summary>Reset local demonstration</summary>
+        <p>This clears downloaded datasets, drafts, local publication history and community preferences in this browser. Save any publisher packages you need first.</p>
+        <button className="button subtle" disabled={busy || offline.storageFailed} onClick={() => { setResetOpen(false); void offline.reset(); }}>Clear local demo data</button>
+      </details>
       <footer className="workspace-foot"><Icon name="lock" size={15} /> Clinical distribution locked · Hashes check integrity. Readiness records remain dated synthetic observations.</footer>
     </main>
   </div>;

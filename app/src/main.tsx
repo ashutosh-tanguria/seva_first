@@ -16,6 +16,7 @@ import { useOffline } from './offline/useOffline';
 import { useConnection } from './offline/connection';
 import { OfflinePage } from './offline/OfflinePage';
 import { Community } from './community/Community';
+import { Evidence } from './planner/Evidence';
 import { RegistryEditor } from './planner/RegistryEditor';
 import type { Installed } from './offline/store';
 import '@fontsource-variable/dm-sans/wght.css';
@@ -39,6 +40,7 @@ function App() {
   const dataset: Dataset = pack ? { label: seed.label, version: pack.manifest.version, snapshot: pack.snapshot,
     digest: pack.manifest.entries[0].sha256, source: item.usingLocal ? 'local synthetic publication' : 'publisher package' } : seed;
   if (location.pathname === '/community') return <Community offline={offline} connection={connection} />;
+  if (location.pathname === '/evidence') return <Evidence />;
   if (location.pathname === '/offline') return <OfflinePage offline={offline} connection={connection} />;
   return <>
     <a className="skip" href="#main">Skip to planner</a>
@@ -60,6 +62,7 @@ function App() {
         <div className="workspace-links">
           <a href="/community"><Icon name="villages" size={16} />Community</a>
           <a href="/offline"><Icon name="offline" size={16} />Offline packages</a>
+          <a href="/evidence"><Icon name="info" size={16} />Sources and limits</a>
         </div>
         <div className="release-note"><Icon name="lock" size={16} /><div><strong>Clinical distribution locked</strong><br />Local exhibition build</div></div>
       </aside>

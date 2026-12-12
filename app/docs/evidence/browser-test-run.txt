@@ -1,0 +1,48 @@
+
+> readiness-atlas@0.1.0 test:browser
+> playwright test
+
+
+Running 38 tests using 1 worker
+
+  ✓   1 [chromium] › tests/browser/community.spec.ts:6:1 › E13/E23–E26 manual mobile directory, Bengali card, offline printing and planning isolation (2.2s)
+  ✓   2 [chromium] › tests/browser/community.spec.ts:61:1 › E12 verifies and publishes a local capability revision, leaving unapproved drafts private (1.8s)
+  ✓   3 [chromium] › tests/browser/evidence.spec.ts:4:1 › captures actual desktop, mobile, and scenario evidence (1.6s)
+  ✓   4 [chromium] › tests/browser/evidence.spec.ts:25:1 › captures route, registry, optimizer, and published mobile screenshots (2.5s)
+  ✓   5 [chromium] › tests/browser/offline.spec.ts:19:1 › E14–E20 real publisher restart, offline planner, interrupted sync, validated update and rollback (2.8s)
+  ✓   6 [chromium] › tests/browser/offline.spec.ts:118:1 › E15/E19 detects unverified responses and unsupported package versions (678ms)
+  ✓   7 [chromium] › tests/browser/offline.spec.ts:135:1 › E18/E21 offline cold first load differs from installed shell with no package (624ms)
+  ✓   8 [chromium] › tests/browser/performance.spec.ts:5:1 › E28 measures local interactions on representative production fixtures (6.1s)
+  ✓   9 [chromium] › tests/browser/planner.spec.ts:4:1 › switches independent fixtures, computes graph paths and filters coverage (1.1s)
+  ✓  10 [chromium] › tests/browser/planner.spec.ts:44:1 › recomputes stockouts and bridge failures while keeping published records unchanged (980ms)
+  ✓  11 [chromium] › tests/browser/planner.spec.ts:74:1 › runs nominal and robust optimization and exports a labelled planning report (1.3s)
+  ✓  12 [chromium] › tests/browser/planner.spec.ts:101:1 › 390 px planner has no horizontal overflow and supports keyboard list selection (535ms)
+  ✓  13 [chromium] › tests/browser/resilience.spec.ts:4:1 › E21/E22 package backup, concurrent saves and quota failure preserve a verified package (1.1s)
+  ✓  14 [chromium] › tests/browser/resilience.spec.ts:41:1 › E18/E21 rejects a corrupted shell and recovers with matching production assets (813ms)
+  ✓  15 [chromium] › tests/browser/resilience.spec.ts:63:1 › E21 browser storage denial leaves the community empty (224ms)
+  ✓  16 [chromium] › tests/browser/resilience.spec.ts:73:1 › E27 the production API is read-only and returns only listed content-addressed paths (24ms)
+  ✓  17 [chromium] › tests/browser/resilience.spec.ts:88:1 › E26 community zoom at 360px keeps the urgent message and manual search usable (558ms)
+  ✓  18 [chromium] › tests/browser/resilience.spec.ts:102:1 › E17 persists the shell and verified Atlas across a full Chromium process restart (885ms)
+  ✓  19 [chromium] › tests/browser/resilience.spec.ts:121:1 › release reset removes local packages and preserves the installed shell (747ms)
+  ✓  20 [firefox] › tests/browser/community.spec.ts:6:1 › E13/E23–E26 manual mobile directory, Bengali card, offline printing and planning isolation (4.2s)
+  ✓  21 [firefox] › tests/browser/community.spec.ts:61:1 › E12 verifies and publishes a local capability revision, leaving unapproved drafts private (3.1s)
+  -  22 [firefox] › tests/browser/evidence.spec.ts:4:1 › captures actual desktop, mobile, and scenario evidence
+  -  23 [firefox] › tests/browser/evidence.spec.ts:25:1 › captures route, registry, optimizer, and published mobile screenshots
+  -  24 [firefox] › tests/browser/offline.spec.ts:19:1 › E14–E20 real publisher restart, offline planner, interrupted sync, validated update and rollback
+  ✓  25 [firefox] › tests/browser/offline.spec.ts:118:1 › E15/E19 detects unverified responses and unsupported package versions (1.0s)
+  -  26 [firefox] › tests/browser/offline.spec.ts:135:1 › E18/E21 offline cold first load differs from installed shell with no package
+  -  27 [firefox] › tests/browser/performance.spec.ts:5:1 › E28 measures local interactions on representative production fixtures
+  ✓  28 [firefox] › tests/browser/planner.spec.ts:4:1 › switches independent fixtures, computes graph paths and filters coverage (1.7s)
+  ✓  29 [firefox] › tests/browser/planner.spec.ts:44:1 › recomputes stockouts and bridge failures while keeping published records unchanged (2.8s)
+  ✓  30 [firefox] › tests/browser/planner.spec.ts:74:1 › runs nominal and robust optimization and exports a labelled planning report (1.6s)
+  ✓  31 [firefox] › tests/browser/planner.spec.ts:101:1 › 390 px planner has no horizontal overflow and supports keyboard list selection (1.4s)
+  -  32 [firefox] › tests/browser/resilience.spec.ts:4:1 › E21/E22 package backup, concurrent saves and quota failure preserve a verified package
+  -  33 [firefox] › tests/browser/resilience.spec.ts:41:1 › E18/E21 rejects a corrupted shell and recovers with matching production assets
+  -  34 [firefox] › tests/browser/resilience.spec.ts:63:1 › E21 browser storage denial leaves the community empty
+  ✓  35 [firefox] › tests/browser/resilience.spec.ts:73:1 › E27 the production API is read-only and returns only listed content-addressed paths (86ms)
+  ✓  36 [firefox] › tests/browser/resilience.spec.ts:88:1 › E26 community zoom at 360px keeps the urgent message and manual search usable (1.2s)
+  -  37 [firefox] › tests/browser/resilience.spec.ts:102:1 › E17 persists the shell and verified Atlas across a full Chromium process restart
+  ✓  38 [firefox] › tests/browser/resilience.spec.ts:121:1 › release reset removes local packages and preserves the installed shell (1.3s)
+
+  9 skipped
+  29 passed (54.5s)
