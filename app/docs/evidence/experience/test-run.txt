@@ -1,0 +1,113 @@
+Readiness Atlas 0.2.0 · Local release verification · 13 December 2026 IST
+
+Production build: npm --prefix app run build
+dist/assets/GeoWorkspace-BCKzUYVa.js                      171.35 kB │ gzip:  50.72 kB
+dist/assets/index-BtLVQAW4.js                             471.25 kB │ gzip: 111.36 kB
+✓ built in 8.71s
+
+TypeScript: npm --prefix app test
+ Test Files  4 passed (4)
+      Tests  73 passed (73)
+   Start at  01:54:30
+   Duration  5.19s (tests 68%, import 21%, transform 9%, worker 2%)
+
+    Isolate  4 workers spawned · ~551ms startup each (spawn + environment, per file)
+             at least ~1.65s faster with isolate: false — reuses workers across files instead of one per file
+
+
+Independent oracle: python3 -m unittest discover -s tests
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.449s
+
+OK
+
+Connectivity: node --test reference-code/connectivity.test.mjs
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1020.25917
+
+Reference publisher: python3 scripts/smoke_reference_api.py
+Live JavaScript health probe passed
+Live JavaScript health probe passed
+HTTP reference API version 1: health and four manifest/blob pairs passed
+Server stopped: connection failure observed
+HTTP reference API version 2: health and four manifest/blob pairs passed
+Server stopped: connection failure observed
+
+Package audit: npm audit --audit-level=moderate
+found 0 vulnerabilities
+
+Production matrix: ATLAS_EVIDENCE=1 npm --prefix app run test:browser -- --reporter=line
+Running 50 tests using 1 worker
+[1/50] [chromium] › tests/browser/community.spec.ts:6:1 › E13/E23–E26 manual mobile directory, Bengali card, offline printing and planning isolation
+[2/50] [chromium] › tests/browser/community.spec.ts:64:1 › E12 verifies and publishes a local capability revision, leaving unapproved drafts private
+[3/50] [chromium] › tests/browser/evidence.spec.ts:4:1 › captures actual desktop, mobile, and scenario evidence
+[4/50] [chromium] › tests/browser/evidence.spec.ts:25:1 › captures route, registry, optimizer, and published mobile screenshots
+[5/50] [chromium] › tests/browser/geography.spec.ts:4:1 › mobile journeys expose official calling, localized geographic search and unverified facilities
+[6/50] [chromium] › tests/browser/geography.spec.ts:43:1 › Ghatal planner displays a worker-derived road route and preserves primary workspace isolation
+[7/50] [chromium] › tests/browser/geography.spec.ts:65:1 › location remains optional and handles permission granted, outside the area and denial
+[8/50] [chromium] › tests/browser/geography.spec.ts:89:1 › validates portable geography and renders a cold offline map after actual online preparation
+[9/50] [chromium] › tests/browser/geography.spec.ts:119:1 › captures the new community and geography states in actual browsers
+[10/50] [chromium] › tests/browser/offline.spec.ts:19:1 › E14–E20 real publisher restart, offline planner, interrupted sync, validated update and rollback
+[11/50] [chromium] › tests/browser/offline.spec.ts:119:1 › E15/E19 detects unverified responses and unsupported package versions
+[12/50] [chromium] › tests/browser/offline.spec.ts:136:1 › E18/E21 offline cold first load differs from installed shell with no package
+[13/50] [chromium] › tests/browser/performance.spec.ts:5:1 › E28 measures local interactions on representative production fixtures
+[14/50] [chromium] › tests/browser/planner.spec.ts:4:1 › switches independent fixtures, computes graph paths and filters coverage
+[15/50] [chromium] › tests/browser/planner.spec.ts:44:1 › recomputes stockouts and bridge failures while keeping published records unchanged
+[16/50] [chromium] › tests/browser/planner.spec.ts:74:1 › runs nominal and robust optimization and exports a labelled planning report
+[17/50] [chromium] › tests/browser/planner.spec.ts:101:1 › 390 px planner has no horizontal overflow and supports keyboard list selection
+[18/50] [chromium] › tests/browser/planner.spec.ts:115:1 › E10/E27 prints the staged report and exports the published and scenario facility states
+[19/50] [chromium] › tests/browser/resilience.spec.ts:4:1 › E21/E22 package backup, concurrent saves and quota failure preserve a verified package
+[20/50] [chromium] › tests/browser/resilience.spec.ts:41:1 › E18/E21 rejects a corrupted shell and recovers with matching production assets
+[21/50] [chromium] › tests/browser/resilience.spec.ts:63:1 › E21 browser storage denial leaves the community empty
+[22/50] [chromium] › tests/browser/resilience.spec.ts:73:1 › E27 the production API is read-only and returns only listed content-addressed paths
+[23/50] [chromium] › tests/browser/resilience.spec.ts:88:1 › E26 community zoom at 360px keeps the urgent message and manual search usable
+[24/50] [chromium] › tests/browser/resilience.spec.ts:102:1 › E17 persists the shell and verified Atlas across a full Chromium process restart
+[25/50] [chromium] › tests/browser/resilience.spec.ts:121:1 › release reset removes local packages and preserves the installed shell
+[26/50] [firefox] › tests/browser/community.spec.ts:6:1 › E13/E23–E26 manual mobile directory, Bengali card, offline printing and planning isolation
+[27/50] [firefox] › tests/browser/community.spec.ts:64:1 › E12 verifies and publishes a local capability revision, leaving unapproved drafts private
+[28/50] [firefox] › tests/browser/evidence.spec.ts:4:1 › captures actual desktop, mobile, and scenario evidence
+[29/50] [firefox] › tests/browser/evidence.spec.ts:25:1 › captures route, registry, optimizer, and published mobile screenshots
+[30/50] [firefox] › tests/browser/geography.spec.ts:4:1 › mobile journeys expose official calling, localized geographic search and unverified facilities
+[31/50] [firefox] › tests/browser/geography.spec.ts:43:1 › Ghatal planner displays a worker-derived road route and preserves primary workspace isolation
+[32/50] [firefox] › tests/browser/geography.spec.ts:65:1 › location remains optional and handles permission granted, outside the area and denial
+[33/50] [firefox] › tests/browser/geography.spec.ts:89:1 › validates portable geography and renders a cold offline map after actual online preparation
+[34/50] [firefox] › tests/browser/geography.spec.ts:119:1 › captures the new community and geography states in actual browsers
+[35/50] [firefox] › tests/browser/offline.spec.ts:19:1 › E14–E20 real publisher restart, offline planner, interrupted sync, validated update and rollback
+[36/50] [firefox] › tests/browser/offline.spec.ts:119:1 › E15/E19 detects unverified responses and unsupported package versions
+[37/50] [firefox] › tests/browser/offline.spec.ts:136:1 › E18/E21 offline cold first load differs from installed shell with no package
+[38/50] [firefox] › tests/browser/performance.spec.ts:5:1 › E28 measures local interactions on representative production fixtures
+[39/50] [firefox] › tests/browser/planner.spec.ts:4:1 › switches independent fixtures, computes graph paths and filters coverage
+[40/50] [firefox] › tests/browser/planner.spec.ts:44:1 › recomputes stockouts and bridge failures while keeping published records unchanged
+[41/50] [firefox] › tests/browser/planner.spec.ts:74:1 › runs nominal and robust optimization and exports a labelled planning report
+[42/50] [firefox] › tests/browser/planner.spec.ts:101:1 › 390 px planner has no horizontal overflow and supports keyboard list selection
+[43/50] [firefox] › tests/browser/planner.spec.ts:115:1 › E10/E27 prints the staged report and exports the published and scenario facility states
+[44/50] [firefox] › tests/browser/resilience.spec.ts:4:1 › E21/E22 package backup, concurrent saves and quota failure preserve a verified package
+[45/50] [firefox] › tests/browser/resilience.spec.ts:41:1 › E18/E21 rejects a corrupted shell and recovers with matching production assets
+[46/50] [firefox] › tests/browser/resilience.spec.ts:63:1 › E21 browser storage denial leaves the community empty
+[47/50] [firefox] › tests/browser/resilience.spec.ts:73:1 › E27 the production API is read-only and returns only listed content-addressed paths
+[48/50] [firefox] › tests/browser/resilience.spec.ts:88:1 › E26 community zoom at 360px keeps the urgent message and manual search usable
+[49/50] [firefox] › tests/browser/resilience.spec.ts:102:1 › E17 persists the shell and verified Atlas across a full Chromium process restart
+[50/50] [firefox] › tests/browser/resilience.spec.ts:121:1 › release reset removes local packages and preserves the installed shell
+  12 skipped
+  38 passed (2.2m)
+
+Final card and text scaling rerun: ATLAS_EVIDENCE=1 npm --prefix app run test:browser -- --reporter=line tests/browser/community.spec.ts tests/browser/evidence.spec.ts tests/browser/resilience.spec.ts
+  6 skipped
+  16 passed (54.3s)
+
+Android: ANDROID_HOME=<SDK path> ./gradlew assembleDebug --offline --no-daemon
+BUILD SUCCESSFUL in 51s
+33 actionable tasks: 4 executed, 29 up-to-date
+APK metadata and v2 debug signature verified with aapt and apksigner.
+Chromium offline print preview and Poppler raster inspection confirmed one page for the compact bilingual A5 card. The full directory occupies two A4 or four A5 pages.
+
+Distribution smoke: app/scripts/package-release.sh, then extract the tarball and run sha256sum --quiet -c SHA256SUMS. The extracted Node server started at port 4187, returned the expected health identity and nonce, and served Community, Field, Planner, Offline, the service worker, the Ghatal map and the Atlas manifest.
+Pack integrity: sha256sum -c PACK-MANIFEST.sha256 --quiet reports README.md only. Its original content at b7498cc matches the shipped manifest. Fixtures, schemas, contracts and oracle are byte-identical to the baseline.

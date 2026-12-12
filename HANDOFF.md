@@ -1,30 +1,21 @@
-# Readiness Atlas release handoff
+# Readiness Atlas 0.2.0 handoff
 
-**Release status:** ready for the local synthetic competition demonstration. Clinical distribution is locked. Open [Planner](http://127.0.0.1:4173/planner), [Community](http://127.0.0.1:4173/community), or [Offline packages](http://127.0.0.1:4173/offline).
+The local competition release starts at [Community](http://127.0.0.1:4173/community), [Field tools](http://127.0.0.1:4173/field) and [Planner](http://127.0.0.1:4173/planner). Clinical distribution is locked.
 
-## Startup and recovery
+## Run and recover
 
-With Node 22.12+ within Node 22, run `cd app && npm ci && npm run demo` from the repository root. For a previously built release, `npm start` starts the loopback server. The demo can run with venue internet disconnected after dependencies are installed. The offline browser demo requires a prior shell and Atlas package download on the same origin and profile.
+From the repository root, run `npm --prefix app ci` followed by `npm --prefix app run demo`. To use a packaged release, run `node web/app/server/index.mjs` from the extracted directory. If port 4173 is occupied, use a free port through `ATLAS_PORT` or stop the existing Atlas service. Use the same port and browser profile for offline preparation and testing.
 
-The browser package manager supports validated backups, explicit rollback, local draft/publication reset and shell repair. The v2 publisher variation uses `ATLAS_VERSION=2 npm start`. Read [setup and troubleshooting](app/README.md) and the [four-minute judge walkthrough](docs/DEMO.md).
+Open Community and wait for **Ready offline**. The app shell includes the Ghatal map. **Map → Save area map** retains an extra validated copy. **Field tools → Save sample village information** installs the synthetic Atlas directory. **Offline packages** has repair, v2 synchronization, rollback, backup and reset. To simulate the v2 publisher, stop v1 and launch with `ATLAS_VERSION=2 npm --prefix app start`.
 
-The handoff session leaves `readiness-atlas-local.service` running in the user service manager. Before manually starting or restarting a publisher on port 4173, stop it with `systemctl --user stop readiness-atlas-local`.
+For the demonstration, see the [Conclave walkthrough](docs/DEMO.md), [source notes](docs/GEOGRAPHY.md), [Android build](android/README.md) and [release evidence](app/docs/evidence/experience/README.md). The branch is `codex/atlas-experience`. Main keeps the previous release at `7e58d11`.
 
-## Checkpoints
+## Clinical and field gates
 
-| Milestone | Revision |
-|---|---|
-| P02 planner recovery | `a82fb7a` |
-| P03 reachability and offline packages | `f1118dc` |
-| P04 community, cards and synthetic publishing | `b970b09` |
-| P05 recovery, quality and evidence | `ce1c503` |
-| P06 release | The commit containing this handoff. Use `git log -1 --oneline`. |
+The Ghatal map has genuine geography, two district-listed hospital directory contacts and unknown operational readiness. Real population, capability and timed-trip inputs require authority approval and verification. The four simulated models remain separate. The registry is a local synthetic approval workflow. An operational pilot still needs authenticated multi-user administration, secure publication, and an approved data maintenance owner.
 
-These checkpoints are on the authorized [GitHub repository](https://github.com/ashutosh-tanguria/seva_first). The private `reference/` materials remain available in the supplied local pack.
+Physical Android, actual dialer and voice service, local lived GPS conditions, paper printing, representative participant studies, and medical and native-speaker approval of the Bengali draft remain pending. The debug APK was built locally. Hindi awareness and audio await reviewed source material. The geographic package follows app releases. Publisher v1/v2 synchronization and rollback are verified for synthetic datasets.
 
-## Verification and limits
+## Verified release
 
-- The production build and 68 TypeScript tests pass, including frozen fixtures and live oracle parity. The independent Python suite passes 21 cases and the reference probe suite passes 7. The reference v1/v2 API smoke run and npm audit pass.
-- Production browser verification passed 31 cases with 9 planned Firefox skips and covered scenario isolation, exports, drafts, publication, interruption, package and shell corruption, full Chromium offline reopen, v1→v2 sync, rollback and repair. See [browser execution log](app/docs/evidence/browser-test-run.txt).
-- [Evidence](app/docs/evidence/README.md) includes desktop and mobile screens, a real Chromium print preview, bilingual A4 and A5 cards and action-to-visible timings measured locally.
-- Physical devices, real cellular service, physical printing, authorized field data, timed trips, clinical and native Bengali review remain open. The administration workspace is a local synthetic workflow. An operational pilot requires separate secure access controls and approvals.
+The production matrix passed 38 browser checks on Chromium and Firefox with 12 intentional single-browser skips. The final card and scaling rerun passed 16 with 6 skips. The engine, oracle and connectivity suites passed 73, 21 and 7 checks. The read-only publisher and v1/v2 recovery were exercised. The bilingual quick card is one A5 page, verified in Chromium print preview after disconnecting the browser. The [execution log](app/docs/evidence/experience/test-run.txt) includes the exact commands.

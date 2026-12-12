@@ -1,0 +1,45 @@
+import type { Language } from './content';
+
+const strings = {
+  home: ['Home', 'হোম'],
+  map: ['Map', 'মানচিত্র'],
+  facilities: ['Facilities', 'স্বাস্থ্যকেন্দ্র'],
+  help: ['Help', 'সাহায্য'],
+  field: ['Field tools', 'মাঠপর্যায়ের তথ্য'],
+  homeTitle: ['Local health information', 'স্থানীয় স্বাস্থ্য তথ্য'],
+  intro: ['Explore Ghatal, find mapped healthcare facilities and save the area map for later.', 'ঘাটালের মানচিত্রে স্বাস্থ্যকেন্দ্র খুঁজুন এবং পরে দেখার জন্য মানচিত্র সংরক্ষণ করুন।'],
+  area: ['Your area', 'আপনার এলাকা'],
+  choose: ['Choose an area', 'এলাকা বেছে নিন'],
+  explore: ['Open the area map', 'এলাকার মানচিত্র খুলুন'],
+  openFacilities: ['Find healthcare facilities', 'স্বাস্থ্যকেন্দ্র খুঁজুন'],
+  facilityNote: ['Browse mapped hospitals and clinics.', 'মানচিত্রে হাসপাতাল ও ক্লিনিকের তালিকা দেখুন।'],
+  mapNote: ['Search an area or use your location.', 'এলাকার নাম বা আপনার অবস্থান দিয়ে খুঁজুন।'],
+  emergency: ['India emergency number', 'ভারতের জরুরি নম্বর'],
+  dial: ['Open dialer · 112', 'ডায়ালার খুলুন · ১১২'],
+  callHelp: ['On a phone, open the dialer and start the call yourself. If no dialer opens, use another phone.', 'ফোনে ডায়ালার খুলে নিজে কল করুন। ডায়ালার না খুললে অন্য ফোন ব্যবহার করুন।'],
+  voice: ['Voice service is unknown.', 'ভয়েস কল পরিষেবা আছে কি না জানা নেই।'],
+  copy: ['Copy 112', '১১২ কপি করুন'],
+  copied: ['112 copied.', '১১২ কপি হয়েছে।'],
+  copyFailed: ['Copy is unavailable. The number is 112.', 'কপি করা যাচ্ছে না। নম্বর ১১২।'],
+  official: ['Ministry of Home Affairs', 'স্বরাষ্ট্র মন্ত্রণালয়'],
+  localMap: ['Ghatal, West Bengal', 'ঘাটাল, পশ্চিমবঙ্গ'],
+  save: ['Save for offline use', 'অফলাইনে দেখার জন্য রাখুন'],
+  ready: ['Ready offline', 'অফলাইনে দেখা যাবে'],
+  prepared: ['The app and bundled Ghatal map are ready in this browser.', 'এই ব্রাউজারে অ্যাপ ও ঘাটালের মানচিত্র প্রস্তুত।'],
+  waiting: ['Offline access is still being prepared. Keep this page open.', 'অফলাইন ব্যবহার প্রস্তুত হচ্ছে। এই পাতা খোলা রাখুন।'],
+  savedField: ['Save sample village information', 'নমুনা গ্রামের তথ্য সংরক্ষণ করুন'],
+  fieldNote: ['Use sample village records and prepare a printed card.', 'নমুনা গ্রামের তথ্য দেখুন এবং ছাপার কার্ড তৈরি করুন।'],
+  simpleStatus: ['Connection and offline use', 'সংযোগ ও অফলাইন ব্যবহার'],
+  larger: ['Larger text', 'বড় অক্ষর'],
+  quick: ['Compact card', 'সংক্ষিপ্ত কার্ড'],
+  quickFooter: ['Two sample facilities. Journey times are planning estimates. See the full directory for all records.',
+    'দুটি নমুনা স্বাস্থ্যকেন্দ্র। যাত্রার সময় পরিকল্পনার হিসাব। সব তথ্যের জন্য পুরো তালিকা দেখুন।'],
+  share: ['Share card summary', 'কার্ডের সারাংশ শেয়ার করুন'],
+  shareFailed: ['Sharing is unavailable. Use Print or save PDF instead.', 'শেয়ার করা যাচ্ছে না। ছাপুন বা পিডিএফ সংরক্ষণ করুন।'],
+  fieldSearch: ['Search facilities in this sample', 'এই নমুনায় স্বাস্থ্যকেন্দ্র খুঁজুন'],
+  emptyFacilities: ['No sample facilities match that search.', 'এই খোঁজে কোনো নমুনা স্বাস্থ্যকেন্দ্র মেলেনি।'],
+} as const;
+
+export const journeyText = (language: Language, key: keyof typeof strings) => strings[key][language === 'bn' ? 1 : 0];
+export const emergencySource = 'https://www.mha.gov.in/emergency-response-support-system-erss';
+export const clinicalSource = 'https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment';

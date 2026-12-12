@@ -21,18 +21,18 @@ const files = new Map(readdirSync(dist, { recursive: true }).flatMap(name => {
   return statSync(file).isFile() ? [['/' + name, file]] : [];
 }));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.webmanifest': 'application/manifest+json' };
 
 const server = createServer((req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
   res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
   api(req, res, () => {
     const path = req.url.split('?', 1)[0];
     if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405).end();
-    const file = ['/', '/planner', '/offline', '/community', '/evidence'].includes(path) ? files.get('/index.html') : files.get(path);
+    const file = ['/', '/planner', '/offline', '/community', '/field', '/evidence'].includes(path) ? files.get('/index.html') : files.get(path);
     if (!file) return res.writeHead(404, { 'Cache-Control': 'no-store' }).end('Resource unavailable.');
     res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream',
       'Cache-Control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-store' });

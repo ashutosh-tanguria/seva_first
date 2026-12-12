@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 
 test('captures actual desktop, mobile, and scenario evidence', async ({ page, browserName }, testInfo) => {
   test.skip(browserName !== 'chromium', 'One screenshot set is sufficient');
-  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence' : testInfo.outputPath();
+  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence/experience' : testInfo.outputPath();
   await mkdir(evidence, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
@@ -24,10 +24,10 @@ test('captures actual desktop, mobile, and scenario evidence', async ({ page, br
 
 test('captures route, registry, optimizer, and published mobile screenshots', async ({ page, context, browserName }, testInfo) => {
   test.skip(browserName !== 'chromium', 'One screenshot set is sufficient');
-  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence' : testInfo.outputPath();
+  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence/experience' : testInfo.outputPath();
   await mkdir(evidence, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/planner');
+  await page.goto('/planner#coverage');
   await page.getByLabel('Dataset', { exact: true }).selectOption('1');
   await expect(page.getByRole('complementary', { name: 'Village inspector' })).toContainText('35 min');
   await page.screenshot({ path: `${evidence}/hero-route.png` });
@@ -55,8 +55,8 @@ test('captures route, registry, optimizer, and published mobile screenshots', as
   await page.screenshot({ path: `${evidence}/network-reachable.png` });
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/community');
-  await page.getByRole('searchbox').fill('V01');
+  await page.goto('/field');
+  await page.getByRole('searchbox', { name: 'Find your demonstration village' }).fill('V01');
   await page.getByRole('button', { name: /Demo Village V01/ }).click();
   await page.screenshot({ path: `${evidence}/community-mobile.png` });
   await context.setOffline(true);

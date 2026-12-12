@@ -14,7 +14,7 @@ test('E28 measures local interactions on representative production fixtures', as
   }
   for (let i = 0; i < 5; i++) {
     await measure('planner navigation and initial map', async () => {
-      await page.goto('/planner');
+      await page.goto('/planner#coverage');
       await expect(page.getByRole('group', { name: 'Schematic road network' })).toBeVisible();
     });
     const inspector = page.getByRole('complementary', { name: 'Village inspector' });
@@ -47,9 +47,15 @@ test('E28 measures local interactions on representative production fixtures', as
       await expect(page.getByText('atlas-45 v1 verified and saved.')).toBeVisible();
     });
     await page.setViewportSize({ width: 390, height: 844 });
-    await measure('community mobile navigation and directory', async () => {
-      await page.goto('/community');
+    await measure('field mobile navigation and directory', async () => {
+      await page.goto('/field');
       await expect(page.locator('[data-facility]')).toHaveCount(7);
+    });
+    await measure('Ghatal map and local search on a mobile viewport', async () => {
+      await page.goto('/community#map');
+      await expect(page.getByLabel('Interactive Ghatal map').locator('canvas')).toBeVisible();
+      await page.getByRole('searchbox').fill('Daspur');
+      await expect(page.getByRole('button', { name: /Daspur.*Mapped locality/ })).toBeVisible();
     });
     await page.setViewportSize({ width: 1280, height: 720 });
   }
@@ -57,7 +63,7 @@ test('E28 measures local interactions on representative production fixtures', as
     const sorted = values.map(Math.round).sort((a, b) => a - b);
     return [name, { samples_ms: sorted, p50_ms: sorted[2], p95_ms: sorted[4] }];
   }));
-  const artifact = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence/performance.json' : testInfo.outputPath('performance.json');
+  const artifact = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence/experience/performance.json' : testInfo.outputPath('performance.json');
   await writeFile(artifact, JSON.stringify({ browser: page.context().browser()?.version(), node: process.version,
     cpu: cpus()[0]?.model, logicalCpus: cpus().length, totalMemoryGiB: Math.round(totalmem() / 1024 ** 3),
     method: 'Five local Playwright action-to-visible samples; includes driver and assertion overhead. First run per context starts cold.',

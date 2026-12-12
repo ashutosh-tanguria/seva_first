@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { baseline, capabilities, type Capability, type Scenario, type Snapshot } from '../domain/model';
 import type { Report } from './Inspector';
-import { capabilityLabels, Icon, number, scenarioLabel } from './presentation';
+import { capabilityLabels, Icon, number, percent, scenarioLabel } from './presentation';
 
 const changes = {
   capability: 'Capability failure',
@@ -12,8 +12,8 @@ const changes = {
 } as const;
 type Change = keyof typeof changes;
 
-export function ScenarioLab({ snapshot, scenario, report, change }: {
-  snapshot: Snapshot; scenario: Scenario; report: Report | null; change: (scenario: Scenario) => void;
+export function ScenarioLab({ snapshot, scenario, report, change, preview }: {
+  snapshot: Snapshot; scenario: Scenario; report: Report | null; change: (scenario: Scenario) => void; preview: () => void;
 }) {
   const [kind, setKind] = useState<Change>('capability');
   const [capability, setCapability] = useState<Capability>('antivenom');
@@ -46,11 +46,12 @@ export function ScenarioLab({ snapshot, scenario, report, change }: {
     ...Object.entries(scenario.failed_capabilities ?? {}).flatMap(([id, list]) => list.map(key => `${id} · ${capabilityLabels[key]} failure`)),
     ...Object.entries(scenario.speed_factors ?? {}).map(([id, value]) => `${scenarioLabel(id)} · ${value}% of baseline travel time`),
   ];
-  return <section className="panel work-panel" aria-label="Scenario controls">
-    <div className="work-heading"><div><span className="eyebrow">Hypothetical planning</span><h2>Scenario lab</h2></div>
+  return <section className="panel work-panel scenario-lab" aria-label="Scenario controls">
+    <div className="work-heading"><h2>Build a disruption</h2>
       <button className="button subtle" disabled={!changed} onClick={() => change(baseline)}><Icon name="reset" size={16} /> Reset baseline</button>
     </div>
-    <div className="form-grid">
+    <div className="scenario-setup">
+      <div className="form-grid">
       <label>Scenario preset<select value={scenario.id} onChange={event => change(snapshot.scenarios?.find(s => s.id === event.target.value) ?? baseline)}>
         <option value="baseline">Baseline</option>
         {snapshot.scenarios?.map(option => <option key={option.id} value={option.id}>{scenarioLabel(option.id)}</option>)}
@@ -70,13 +71,30 @@ export function ScenarioLab({ snapshot, scenario, report, change }: {
       </select></label>}
       {kind === 'slowdown' && <label>Travel time (%)<input type="number" min="100" max="1000" step="1" required value={factor} onChange={event => setFactor(Number(event.target.value))} /></label>}
       <button className="button primary" type="submit" disabled={!active}>Add disruption</button>
-    </form>
+    </form></div>
     {provisions.length > 0 && <ul className="disruptions">{provisions.map(item => <li key={item}>{item}</li>)}</ul>}
-    {report && <div className="comparison">
-      <span><strong>{report.base.counts_by_status.confirmed_within ?? 0} → {report.current.counts_by_status.confirmed_within ?? 0}</strong> villages with confirmed access</span>
+    {report && <section className="scenario-impact" aria-label="Impact comparison">
+      <div className="scenario-impact-heading"><div><div className="eyebrow">Impact comparison</div><h3>Residents in confirmed coverage</h3></div>
+        {changed && <button className="button subtle" onClick={preview}>Show on coverage map <Icon name="arrow" size={15} /></button>}
+      </div>
+      <div className="scenario-measures">{([['Baseline', report.base], [changed ? 'Disruption active' : 'Current model', report.current]] as const).map(([label, analysis]) => {
+        const ratio = analysis.confirmed_population / analysis.total_population;
+        return <div className="scenario-measure" key={label}>
+          <div><span>{label}</span><strong>{number.format(analysis.confirmed_population)} <small>· {percent.format(ratio)}</small></strong></div>
+          <meter aria-label={label + ' resident coverage'} min={0} max={analysis.total_population} value={analysis.confirmed_population} />
+        </div>;
+      })}</div>
+      <div className="comparison"><span><strong>{report.base.counts_by_status.confirmed_within ?? 0} → {report.current.counts_by_status.confirmed_within ?? 0}</strong> villages with confirmed access</span>
       <span><strong>{number.format(report.comparison.confirmedPopulationDelta)}</strong> change in residents covered</span>
       <span><strong>{report.comparison.newlyUnderserved.length}</strong> newly outside confirmed coverage</span>
       <span><strong>{report.comparison.disconnected.length}</strong> without a modelled road route</span>
-    </div>}
+      </div>
+      {!!report.comparison.newlyUnderserved.length && <details className="affected-villages">
+        <summary>Villages losing confirmed coverage</summary>
+        <ul>{report.comparison.newlyUnderserved.map(row => <li key={row.village}>
+          {snapshot.villages.find(village => village.id === row.village)?.name ?? row.village}
+        </li>)}</ul>
+      </details>}
+    </section>}
   </section>;
 }

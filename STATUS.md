@@ -16,3 +16,9 @@
 | P06 | Complete | Local startup, demo reset, evidence index, short jury guide and handoff checked. |
 
 Physical or operational tests require current verified facility data, medical and language review, and authorization. Legacy source figures remain separate from the synthetic population and coverage calculations.
+
+## Experience upgrade
+
+Baseline `7e58d11` preserved on main. Work proceeds on `codex/atlas-experience`: validate the geography layer, redesign the community and planner workspaces, then package and verify the web and Android releases. Pack verification reported the pre-existing distributed README mismatch only. The original README in `b7498cc` matches the manifest. Baseline checks passed 68 TypeScript, 21 oracle and 7 probe tests.
+
+Release 0.2.0 built. The full two-browser run passed 38 checks with 12 planned Chromium-specific skips in Firefox. The final card and scaling rerun passed 16 with 6 skips. The engine suite passed 73, the independent oracle 21, the probe suite 7, and reference v1/v2 API smoke passed. npm audit reported 0 vulnerabilities. Actual offline Chromium print preview confirmed a one-page compact A5 card, with full bilingual formats at two A4 or four A5 pages. The debug APK builds and validates as an Android 8.0+ package. Physical Android and clinical field validation are pending. See [release evidence](app/docs/evidence/experience/README.md).

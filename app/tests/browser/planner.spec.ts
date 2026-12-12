@@ -113,7 +113,7 @@ test('390 px planner has no horizontal overflow and supports keyboard list selec
 });
 
 test('E10/E27 prints the staged report and exports the published and scenario facility states', async ({ page }) => {
-  await page.goto('/planner');
+  await page.goto('/planner#coverage');
   await page.getByLabel('Dataset', { exact: true }).selectOption('2');
   await page.getByRole('button', { name: 'Scenario lab' }).click();
   await page.getByLabel('Scenario preset').selectOption('f1-stockout');

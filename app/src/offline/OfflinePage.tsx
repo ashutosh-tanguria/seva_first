@@ -21,8 +21,11 @@ export function OfflinePage({ offline, connection }: { offline: Offline; connect
   const connected = ['reachable', 'reachable_slow'].includes(connection.status);
   function download() {
     if (!active) return;
-    const url = URL.createObjectURL(new Blob([JSON.stringify({ manifest: active.manifest, content: active.content })], { type: 'application/json' }));
-    Object.assign(document.createElement('a'), { href: url, download: `synthetic-${datasetId}-v${active.manifest.version}.atlas.json` }).click();
+    const name = `synthetic-${datasetId}-v${active.manifest.version}.atlas.json`;
+    const content = JSON.stringify({ manifest: active.manifest, content: active.content });
+    if (window.AtlasAndroid) { window.AtlasAndroid.saveJson(name, content); return; }
+    const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+    Object.assign(document.createElement('a'), { href: url, download: name }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
@@ -45,7 +48,8 @@ export function OfflinePage({ offline, connection }: { offline: Offline; connect
             {detail && <div><dt>{connected ? 'Measured latency' : 'Last probe outcome'}</dt><dd>{connected ? `${detail.latency_ms} ms` : detail.reason.replaceAll('_', ' ')}</dd></div>}
             <div><dt>Cellular voice / SMS</dt><dd>Unknown to this browser</dd></div>
           </dl>
-          <button className="button subtle" onClick={connection.check}>Check backend</button>
+          {window.AtlasAndroid ? <p className="small">Android uses the bundled read-only publisher.</p> :
+            <button className="button subtle" onClick={connection.check}>Check backend</button>}
         </section>
         <section className="panel work-panel">
           <h2>App shell</h2>

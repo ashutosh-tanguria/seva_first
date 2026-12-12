@@ -69,21 +69,15 @@ export function RoadMap({ snapshot, analysis, scenario, selected, select, route,
       role="group" aria-label="Schematic road network" onPointerDown={pointerDown} onPointerMove={pointerMove}
       onLostPointerCapture={() => { drag.current = null; }} onPointerUp={() => { drag.current = null; }}>
       <defs>
-        <pattern id="parcels" width="78" height="62" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
-          <rect x="2" y="2" width="48" height="28" rx="3" fill="#dbe5ce" />
-          <path d="M53 2h23v41l-23-9z" fill="#e2e8d7" />
-          <path d="M2 33h48v27H2zM53 38l23 8v14H53z" fill="#ece9d4" />
-        </pattern>
         <pattern id="map-grid" width="39" height="38" patternUnits="userSpaceOnUse">
-          <path d="M39 0H0v38" stroke="#677d71" strokeOpacity=".20" fill="none" />
+          <path d="M39 0H0v38" stroke="#5c8b83" strokeOpacity=".14" fill="none" />
         </pattern>
         <marker id="route-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
           <path d="M2 1l4 3-4 3" fill="none" stroke="#fffdf8" strokeWidth="1.3" />
         </marker>
       </defs>
-      <rect width={width} height={height} fill="#edf0e4" />
+      <rect width={width} height={height} fill="#edf5f0" />
       <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
-        <rect x="-60" y="-60" width={width + 120} height={height + 120} fill="url(#parcels)" opacity={snapshot.dataset_id === 'atlas-45' ? '.68' : '.35'} />
         <rect width={width} height={height} fill="url(#map-grid)" />
         {river && <g aria-label="Illustrative waterway">
           <path d={river} stroke="#cee3de" strokeWidth="43" fill="none" />
