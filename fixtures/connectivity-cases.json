@@ -1,0 +1,107 @@
+[
+  {
+    "id": "NET01",
+    "injection": "valid 200 JSON, matching nonce",
+    "expected": "reachable",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET02",
+    "injection": "navigator online, server TCP refused",
+    "expected": "unreachable",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET03",
+    "injection": "navigator offline event, no cached response",
+    "expected": "offline_hint",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET04",
+    "injection": "200 text/html captive portal",
+    "expected": "unverified_response",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET05",
+    "injection": "200 JSON with wrong nonce",
+    "expected": "unverified_response",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET06",
+    "injection": "200 JSON with wrong service",
+    "expected": "unverified_response",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET07",
+    "injection": "503 response",
+    "expected": "unreachable",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET08",
+    "injection": "401 response",
+    "expected": "unreachable",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET09",
+    "injection": "probe exceeds 3s",
+    "expected": "unreachable",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET10",
+    "injection": "valid response >1500ms but <3000ms",
+    "expected": "reachable_slow",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET11",
+    "injection": "health valid but snapshot manifest invalid",
+    "expected": "degraded",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET12",
+    "injection": "probe A late after probe B",
+    "expected": "ignore A; preserve B",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET13",
+    "injection": "navigator offline but real valid probe succeeds",
+    "expected": "reachable; hint not authoritative",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET14",
+    "injection": "unsupported fetch / browser API",
+    "expected": "not_supported",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  },
+  {
+    "id": "NET15",
+    "injection": "valid online health but data old",
+    "expected": "reachable; stale readiness stays stale",
+    "voice_signal": "unknown",
+    "advance_last_sync": false
+  }
+]

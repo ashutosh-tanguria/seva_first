@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "dataset_id": "optimization-five",
+  "mode": "synthetic",
+  "coordinate_system": "schematic_xy",
+  "as_of": "2026-12-12T00:00:00Z",
+  "description": "Invented topology, people, capability records and costs. Not a real location or clinical directory.",
+  "freshness_days": {
+    "antivenom": 30,
+    "ventilation": 30,
+    "dialysis": 30,
+    "trained_staff": 30,
+    "emergency_24h": 30,
+    "oxygen": 30,
+    "airway_support": 30,
+    "power": 30,
+    "receiving": 30,
+    "ambulance": 30
+  },
+  "nodes": [
+    {
+      "id": "v1",
+      "x": 24,
+      "y": 75
+    },
+    {
+      "id": "v2",
+      "x": 38,
+      "y": 75
+    },
+    {
+      "id": "v3",
+      "x": 52,
+      "y": 75
+    },
+    {
+      "id": "v4",
+      "x": 66,
+      "y": 75
+    },
+    {
+      "id": "v5",
+      "x": 80,
+      "y": 75
+    },
+    {
+      "id": "a",
+      "x": 35,
+      "y": 20
+    },
+    {
+      "id": "b",
+      "x": 70,
+      "y": 20
+    },
+    {
+      "id": "c",
+      "x": 12,
+      "y": 20
+    }
+  ],
+  "edges": [
+    {
+      "id": "v1--a",
+      "from": "v1",
+      "to": "a",
+      "seconds": 900,
+      "risk_group": ""
+    },
+    {
+      "id": "v2--a",
+      "from": "v2",
+      "to": "a",
+      "seconds": 900,
+      "risk_group": ""
+    },
+    {
+      "id": "v2--b",
+      "from": "v2",
+      "to": "b",
+      "seconds": 900,
+      "risk_group": ""
+    },
+    {
+      "id": "v3--b",
+      "from": "v3",
+      "to": "b",
+      "seconds": 900,
+      "risk_group": ""
+    },
+    {
+      "id": "v4--b",
+      "from": "v4",
+      "to": "b",
+      "seconds": 900,
+      "risk_group": ""
+    },
+    {
+      "id": "v1--c",
+      "from": "v1",
+      "to": "c",
+      "seconds": 900,
+      "risk_group": ""
+    },
+    {
+      "id": "v5--c",
+      "from": "v5",
+      "to": "c",
+      "seconds": 900,
+      "risk_group": ""
+    }
+  ],
+  "villages": [
+    {
+      "id": "V1",
+      "name": "Demo Village V1",
+      "node": "v1",
+      "population": 5000,
+      "priority_group": false
+    },
+    {
+      "id": "V2",
+      "name": "Demo Village V2",
+      "node": "v2",
+      "population": 4000,
+      "priority_group": false
+    },
+    {
+      "id": "V3",
+      "name": "Demo Village V3",
+      "node": "v3",
+      "population": 3000,
+      "priority_group": false
+    },
+    {
+      "id": "V4",
+      "name": "Demo Village V4",
+      "node": "v4",
+      "population": 2000,
+      "priority_group": false
+    },
+    {
+      "id": "V5",
+      "name": "Demo Village V5",
+      "node": "v5",
+      "population": 1000,
+      "priority_group": true
+    }
+  ],
+  "facilities": [
+    {
+      "id": "PA",
+      "name": "Demo Hospital PA",
+      "node": "a",
+      "type": "PHC",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "PB",
+      "name": "Demo Hospital PB",
+      "node": "b",
+      "type": "PHC",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "PC",
+      "name": "Demo Hospital PC",
+      "node": "c",
+      "type": "PHC",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "A",
+      "facility_id": "PA",
+      "cost_units": 1,
+      "feasible": true,
+      "upgrades": [
+        "antivenom"
+      ]
+    },
+    {
+      "id": "B",
+      "facility_id": "PB",
+      "cost_units": 1,
+      "feasible": true,
+      "upgrades": [
+        "antivenom"
+      ]
+    },
+    {
+      "id": "C",
+      "facility_id": "PC",
+      "cost_units": 1,
+      "feasible": true,
+      "upgrades": [
+        "antivenom"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "candidate-b-stockout",
+      "failed_capabilities": {
+        "PB": [
+          "antivenom"
+        ]
+      }
+    }
+  ]
+}

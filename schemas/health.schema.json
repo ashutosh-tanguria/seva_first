@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "service": {
+      "const": "snakebite-readiness"
+    },
+    "status": {
+      "const": "ok"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "server_time": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "service",
+    "status",
+    "nonce",
+    "schema_version",
+    "server_time"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+# 00 — Source traceability and scope freeze
+
+Final source: `reference/FINAL-PRESENTATION.pdf`, eight pages. PDF slides are reproduced as PNG in `reference/slides/`. The accompanying prototype PDF and supporting report are supplementary. This pack extends the source with explicit engineering decisions; these are proposed implementation choices, not claims in the PDF.
+
+| Slide | Actual source claim | Build mapping / acceptance |
+|---|---|---|
+| 1 | Village, A 15 min unknown, B 35 min ASV confirmed/ventilation unavailable, C 65 min ASV+ventilation confirmed/dialysis stale; schematic only | hero-routing.json, visible route paths and verified/unknown distinction; do not call A unavailable |
+| 2 | India 58k annual estimated deaths 2000–19; WB 42,700 estimated 2001–14; Ghatal 1,160 admissions 2013–16, 18 deaths (8 renal, 7 bleeding, 3 respiratory); district reported 993/3434/5873 cases 2022–24; historical boundaries | Evidence/About view, dates and sources, no inference of actual incidence or current facility status |
+| 3 | Three Telegraph reports and one 170 km reported referral; existing app public description, proposed layer | About evidence, no claim existing app definitely lacks undocumented features, no fake headlines |
+| 4 | Three data streams, weighted road graph, verification, coverage, failure simulator, MCLP, two user modes, update loop | Shared published immutable snapshot; derived planner state and isolated scenario workspace; community sees only baseline records |
+| 5 | ASV 30 min, advanced 60 min analytical assumptions; Dijkstra, uncertainty, population-weighted coverage | Pure engine, multiple thresholds, unknown/physical no route separate, no time-to-treatment equivalence |
+| 6 | 6-village stockout 5/6→2/6, shared bridge, independent 5-village 15k optimization A+B14k/A+C10k/B+C15k | Exact runnable graphs, scenario comparison, optimizer oracle; no fabricated flood detection |
+| 7 | Internet/voice/no signal/no GPS/no phone/no prior download; offline package; unnoticed bites; bilingual draft card | Real connection monitor, local storage, manual village, cached data warning, printed fallback, approved awareness draft |
+| 8 | Existing proof of concept synthetic, approximate routing, proposed road routing/optimization/full offline; 5 months ₹50k, approx 20 trips, permissions pending | Legacy evidence view separately; new app tests not field validation; preserve timeline, costs and limitations |
+
+P0 deliverable: local exhibition demonstration; no live clinical data. P1: optional licensed public geography layer (real geographic names not associated with fabricated clinical status); P2: authorized field pilot. The deck's proposed features are target requirements, not already implemented. No medical advice engine. All later engineering additions (renal planning layer, robust optimizer, role simulation, hashes, conflict workflow) are clearly proposed extensions consistent with the selected idea. No new algorithm novelty claim. User's latest visual preference: sophisticated minimalist but not bland, actual cartographic graphics, usable interface, avoid administrative clutter. Design for screen, not poster.
+
+Open issues: source deck describes historical district boundary and approximate Ghatal location; don't use as official boundary. Original prototype clinical wording was not approved; crop obsolete wording from any screenshot and never implement it. PDF reports legacy prototype runs offline once opened; this does not establish service-worker cold reload. Government permissions, clinical review, native Bengali review and field validation remain pending. Source documents describe synthetic values; no individual-level source records supplied.

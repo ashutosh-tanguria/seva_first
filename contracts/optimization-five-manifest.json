@@ -1,0 +1,16 @@
+{
+  "dataset_id": "optimization-five",
+  "version": 1,
+  "schema_version": 1,
+  "min_app_schema": 1,
+  "mode": "synthetic",
+  "as_of": "2026-12-12T00:00:00Z",
+  "entries": [
+    {
+      "path": "/api/snapshots/83fb9d00fb51d722bac62d4e40427bbe6404af15d1fb5102db6fe7b0d595503a.json",
+      "sha256": "83fb9d00fb51d722bac62d4e40427bbe6404af15d1fb5102db6fe7b0d595503a",
+      "bytes": 8172,
+      "kind": "snapshot"
+    }
+  ]
+}

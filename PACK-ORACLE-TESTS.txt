@@ -1,0 +1,26 @@
+test_bad_scenario (test_oracle.PlanningTests.test_bad_scenario) ... ok
+test_bridge_correlated_failure (test_oracle.PlanningTests.test_bridge_correlated_failure) ... ok
+test_budget_and_equity (test_oracle.PlanningTests.test_budget_and_equity) ... ok
+test_disconnected_and_empty_facilities (test_oracle.PlanningTests.test_disconnected_and_empty_facilities) ... ok
+test_duplicate_village (test_oracle.PlanningTests.test_duplicate_village) ... ok
+test_expected_outputs (test_oracle.PlanningTests.test_expected_outputs) ... ok
+test_future_timestamp (test_oracle.PlanningTests.test_future_timestamp) ... ok
+test_hero_times_and_uncertainty (test_oracle.PlanningTests.test_hero_times_and_uncertainty) ... ok
+test_invalid_graph (test_oracle.PlanningTests.test_invalid_graph) ... ok
+test_no_mutation (test_oracle.PlanningTests.test_no_mutation) ... ok
+test_optimizer_unique_coverage (test_oracle.PlanningTests.test_optimizer_unique_coverage) ... ok
+test_paths_contiguous_and_correct (test_oracle.PlanningTests.test_paths_contiguous_and_correct) ... ok
+test_population_conservation (test_oracle.PlanningTests.test_population_conservation) ... ok
+test_robust_failure_beats_nominal (test_oracle.PlanningTests.test_robust_failure_beats_nominal) ... ok
+test_speed_factor (test_oracle.PlanningTests.test_speed_factor) ... ok
+test_stale_strict_boundary (test_oracle.PlanningTests.test_stale_strict_boundary) ... ok
+test_stockout (test_oracle.PlanningTests.test_stockout) ... ok
+test_threshold_boundary (test_oracle.PlanningTests.test_threshold_boundary) ... ok
+test_ties_and_one_way (test_oracle.PlanningTests.test_ties_and_one_way) ... ok
+test_uncertain_and_conflict (test_oracle.PlanningTests.test_uncertain_and_conflict) ... ok
+test_zero_budget (test_oracle.PlanningTests.test_zero_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.091s
+
+OK

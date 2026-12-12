@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f4ee; color: #142c38; font: 16px/1.5 system-ui, sans-serif; }
+header { background: #142c38; color: white; display: flex; flex-wrap: wrap; gap: 20px; padding: 16px 24px; }
+main { max-width: 1080px; margin: auto; padding: 24px; }
+a { color: #00675c; }
+select { font: inherit; padding: 6px; }
+svg { display: block; width: min(100%, 580px); background: #e5ede4; border-radius: 10px; }
+line { stroke: #889690; stroke-width: 0.25; }
+circle { fill: #007e72; }

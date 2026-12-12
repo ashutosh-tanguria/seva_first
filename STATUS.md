@@ -1,0 +1,18 @@
+# Build status (agent fills in; do not claim unrun tests)
+
+- Current phase: P01 in progress
+- Local URL: http://127.0.0.1:4173
+- Stack: Node 22.22.1 / React 19.3.1 / Vite 7.3.8 / TypeScript 5.9.3
+- Baseline pack checks: 78 originals verified, Python oracle 21/21, reference connectivity 7/7, loopback v1/v2 smoke passed.
+- Completed gates: P00
+- Open blockers: authorized field data and clinical approvals absent
+
+| Phase | Status | Commands and result | Evidence | Remaining issues |
+|---|---|---|---|---|
+| P00 | Complete | `npm install`, `npm run build`, `npm test` (8/8), `npm run test:browser` (2/2) | Chromium and Firefox production-shell smoke | |
+| P01 | pending | | | |
+| P02 | pending | | | |
+| P03 | pending | | | |
+| P04 | pending | | | |
+| P05 | pending | | | |
+| P06 | pending | | | |

@@ -1,0 +1,744 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic readiness snapshot v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "mode": {
+      "const": "synthetic"
+    },
+    "coordinate_system": {
+      "const": "schematic_xy"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "freshness_days": {
+      "type": "object",
+      "properties": {
+        "antivenom": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ventilation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dialysis": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trained_staff": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "emergency_24h": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "oxygen": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "airway_support": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "power": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "receiving": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ambulance": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "antivenom",
+        "ventilation",
+        "dialysis",
+        "trained_staff",
+        "emergency_24h",
+        "oxygen",
+        "airway_support",
+        "power",
+        "receiving",
+        "ambulance"
+      ],
+      "additionalProperties": false
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "risk_group": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "seconds",
+          "risk_group"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "villages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "node": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "population": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "priority_group": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "node",
+          "population",
+          "priority_group"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "node": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "contact": {
+            "type": "null"
+          },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "antivenom": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "ventilation": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "dialysis": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "trained_staff": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "emergency_24h": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "oxygen": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "airway_support": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "power": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "receiving": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "ambulance": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "conflicting"
+                    ]
+                  },
+                  "verified_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "verified_at",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "antivenom",
+              "ventilation",
+              "dialysis",
+              "trained_staff",
+              "emergency_24h",
+              "oxygen",
+              "airway_support",
+              "power",
+              "receiving",
+              "ambulance"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "node",
+          "type",
+          "contact",
+          "capabilities"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "facility_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "cost_units": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "feasible": {
+            "type": "boolean"
+          },
+          "upgrades": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "antivenom",
+                "ventilation",
+                "dialysis",
+                "trained_staff",
+                "emergency_24h",
+                "oxygen",
+                "airway_support",
+                "power",
+                "receiving",
+                "ambulance"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "facility_id",
+          "cost_units",
+          "feasible",
+          "upgrades"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "closed_edges": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "closed_risk_groups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "closed_facilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "failed_capabilities": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "antivenom",
+                  "ventilation",
+                  "dialysis",
+                  "trained_staff",
+                  "emergency_24h",
+                  "oxygen",
+                  "airway_support",
+                  "power",
+                  "receiving",
+                  "ambulance"
+                ]
+              }
+            }
+          },
+          "speed_factors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1000
+            }
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "mode",
+    "coordinate_system",
+    "as_of",
+    "description",
+    "freshness_days",
+    "nodes",
+    "edges",
+    "villages",
+    "facilities",
+    "candidates",
+    "scenarios"
+  ],
+  "additionalProperties": false
+}

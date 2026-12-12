@@ -1,0 +1,16 @@
+{
+  "dataset_id": "atlas-45",
+  "version": 1,
+  "schema_version": 1,
+  "min_app_schema": 1,
+  "mode": "synthetic",
+  "as_of": "2026-12-12T00:00:00Z",
+  "entries": [
+    {
+      "path": "/api/snapshots/88990896f0bfe7da716400fe48039ff997d86a754b52ab3428d2b1c9d3bf76c8.json",
+      "sha256": "88990896f0bfe7da716400fe48039ff997d86a754b52ab3428d2b1c9d3bf76c8",
+      "bytes": 42384,
+      "kind": "snapshot"
+    }
+  ]
+}

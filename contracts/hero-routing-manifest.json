@@ -1,0 +1,16 @@
+{
+  "dataset_id": "hero-routing",
+  "version": 1,
+  "schema_version": 1,
+  "min_app_schema": 1,
+  "mode": "synthetic",
+  "as_of": "2026-12-12T00:00:00Z",
+  "entries": [
+    {
+      "path": "/api/snapshots/57e01566d14cda868c50985a2d0e7e7b47b64f44205963c6a80baeddf142ca20.json",
+      "sha256": "57e01566d14cda868c50985a2d0e7e7b47b64f44205963c6a80baeddf142ca20",
+      "bytes": 7578,
+      "kind": "snapshot"
+    }
+  ]
+}

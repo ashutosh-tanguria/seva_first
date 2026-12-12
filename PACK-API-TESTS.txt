@@ -1,0 +1,6 @@
+Live JavaScript health probe passed
+Live JavaScript health probe passed
+HTTP reference API version 1: health and four manifest/blob pairs passed
+Server stopped: connection failure observed
+HTTP reference API version 2: health and four manifest/blob pairs passed
+Server stopped: connection failure observed

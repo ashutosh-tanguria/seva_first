@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SYNC01",
+    "injection": "valid initial pack, assets present",
+    "expected": "activate new version"
+  },
+  {
+    "id": "SYNC02",
+    "injection": "hash mismatch",
+    "expected": "retain previous active"
+  },
+  {
+    "id": "SYNC03",
+    "injection": "download interrupted",
+    "expected": "retain previous active"
+  },
+  {
+    "id": "SYNC04",
+    "injection": "invalid JSON / unsupported schema",
+    "expected": "reject"
+  },
+  {
+    "id": "SYNC05",
+    "injection": "missing required asset",
+    "expected": "reject"
+  },
+  {
+    "id": "SYNC06",
+    "injection": "quota exceeded on staging",
+    "expected": "retain previous active"
+  },
+  {
+    "id": "SYNC07",
+    "injection": "old verification record in new snapshot",
+    "expected": "preserve timestamp, mark stale"
+  },
+  {
+    "id": "SYNC08",
+    "injection": "two tabs race v2/v3",
+    "expected": "v3 active, no stale overwrite"
+  },
+  {
+    "id": "SYNC09",
+    "injection": "corrupt active on startup, previous valid",
+    "expected": "rollback with explicit label"
+  },
+  {
+    "id": "SYNC10",
+    "injection": "both copies corrupt",
+    "expected": "no-package fallback"
+  },
+  {
+    "id": "SYNC11",
+    "injection": "manifest lower version",
+    "expected": "reject unless explicit rollback"
+  },
+  {
+    "id": "SYNC12",
+    "injection": "no shell/no pack first ever offline",
+    "expected": "physical fallback; app cannot load"
+  },
+  {
+    "id": "SYNC13",
+    "injection": "cached shell/no pack",
+    "expected": "explicit empty package fallback"
+  },
+  {
+    "id": "SYNC14",
+    "injection": "schema upgrade incompatible",
+    "expected": "preserve prior, show upgrade required"
+  },
+  {
+    "id": "SYNC15",
+    "injection": "scenario overlay active during update",
+    "expected": "clear/rebase explicitly; community never reads overlay"
+  },
+  {
+    "id": "SYNC16",
+    "injection": "unsupported IDB",
+    "expected": "no offline ready claim; online memory mode"
+  },
+  {
+    "id": "SYNC17",
+    "injection": "draft edit conflicts with new published version",
+    "expected": "retain draft, review conflict"
+  },
+  {
+    "id": "SYNC18",
+    "injection": "health probe succeeds but package update fails",
+    "expected": "last successful sync unchanged"
+  }
+]

@@ -1,0 +1,2071 @@
+{
+  "schema_version": 1,
+  "dataset_id": "atlas-45",
+  "mode": "synthetic",
+  "coordinate_system": "schematic_xy",
+  "as_of": "2026-12-12T00:00:00Z",
+  "description": "Invented topology, people, capability records and costs. Not a real location or clinical directory.",
+  "freshness_days": {
+    "antivenom": 30,
+    "ventilation": 30,
+    "dialysis": 30,
+    "trained_staff": 30,
+    "emergency_24h": 30,
+    "oxygen": 30,
+    "airway_support": 30,
+    "power": 30,
+    "receiving": 30,
+    "ambulance": 30
+  },
+  "nodes": [
+    {
+      "id": "n0_0",
+      "x": 10,
+      "y": 10
+    },
+    {
+      "id": "n1_0",
+      "x": 20,
+      "y": 10
+    },
+    {
+      "id": "n2_0",
+      "x": 30,
+      "y": 10
+    },
+    {
+      "id": "n3_0",
+      "x": 40,
+      "y": 10
+    },
+    {
+      "id": "n4_0",
+      "x": 50,
+      "y": 10
+    },
+    {
+      "id": "n5_0",
+      "x": 60,
+      "y": 10
+    },
+    {
+      "id": "n6_0",
+      "x": 70,
+      "y": 10
+    },
+    {
+      "id": "n7_0",
+      "x": 80,
+      "y": 10
+    },
+    {
+      "id": "n8_0",
+      "x": 90,
+      "y": 10
+    },
+    {
+      "id": "n0_1",
+      "x": 10,
+      "y": 28
+    },
+    {
+      "id": "n1_1",
+      "x": 20,
+      "y": 28
+    },
+    {
+      "id": "n2_1",
+      "x": 30,
+      "y": 28
+    },
+    {
+      "id": "n3_1",
+      "x": 40,
+      "y": 28
+    },
+    {
+      "id": "n4_1",
+      "x": 50,
+      "y": 28
+    },
+    {
+      "id": "n5_1",
+      "x": 60,
+      "y": 28
+    },
+    {
+      "id": "n6_1",
+      "x": 70,
+      "y": 28
+    },
+    {
+      "id": "n7_1",
+      "x": 80,
+      "y": 28
+    },
+    {
+      "id": "n8_1",
+      "x": 90,
+      "y": 28
+    },
+    {
+      "id": "n0_2",
+      "x": 10,
+      "y": 46
+    },
+    {
+      "id": "n1_2",
+      "x": 20,
+      "y": 46
+    },
+    {
+      "id": "n2_2",
+      "x": 30,
+      "y": 46
+    },
+    {
+      "id": "n3_2",
+      "x": 40,
+      "y": 46
+    },
+    {
+      "id": "n4_2",
+      "x": 50,
+      "y": 46
+    },
+    {
+      "id": "n5_2",
+      "x": 60,
+      "y": 46
+    },
+    {
+      "id": "n6_2",
+      "x": 70,
+      "y": 46
+    },
+    {
+      "id": "n7_2",
+      "x": 80,
+      "y": 46
+    },
+    {
+      "id": "n8_2",
+      "x": 90,
+      "y": 46
+    },
+    {
+      "id": "n0_3",
+      "x": 10,
+      "y": 64
+    },
+    {
+      "id": "n1_3",
+      "x": 20,
+      "y": 64
+    },
+    {
+      "id": "n2_3",
+      "x": 30,
+      "y": 64
+    },
+    {
+      "id": "n3_3",
+      "x": 40,
+      "y": 64
+    },
+    {
+      "id": "n4_3",
+      "x": 50,
+      "y": 64
+    },
+    {
+      "id": "n5_3",
+      "x": 60,
+      "y": 64
+    },
+    {
+      "id": "n6_3",
+      "x": 70,
+      "y": 64
+    },
+    {
+      "id": "n7_3",
+      "x": 80,
+      "y": 64
+    },
+    {
+      "id": "n8_3",
+      "x": 90,
+      "y": 64
+    },
+    {
+      "id": "n0_4",
+      "x": 10,
+      "y": 82
+    },
+    {
+      "id": "n1_4",
+      "x": 20,
+      "y": 82
+    },
+    {
+      "id": "n2_4",
+      "x": 30,
+      "y": 82
+    },
+    {
+      "id": "n3_4",
+      "x": 40,
+      "y": 82
+    },
+    {
+      "id": "n4_4",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "n5_4",
+      "x": 60,
+      "y": 82
+    },
+    {
+      "id": "n6_4",
+      "x": 70,
+      "y": 82
+    },
+    {
+      "id": "n7_4",
+      "x": 80,
+      "y": 82
+    },
+    {
+      "id": "n8_4",
+      "x": 90,
+      "y": 82
+    }
+  ],
+  "edges": [
+    {
+      "id": "n0_0--n1_0",
+      "from": "n0_0",
+      "to": "n1_0",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_0--n0_0",
+      "from": "n1_0",
+      "to": "n0_0",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_0--n0_1",
+      "from": "n0_0",
+      "to": "n0_1",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_1--n0_0",
+      "from": "n0_1",
+      "to": "n0_0",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_0--n2_0",
+      "from": "n1_0",
+      "to": "n2_0",
+      "seconds": 1260,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_0--n1_0",
+      "from": "n2_0",
+      "to": "n1_0",
+      "seconds": 1260,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_0--n1_1",
+      "from": "n1_0",
+      "to": "n1_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_1--n1_0",
+      "from": "n1_1",
+      "to": "n1_0",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_0--n3_0",
+      "from": "n2_0",
+      "to": "n3_0",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_0--n2_0",
+      "from": "n3_0",
+      "to": "n2_0",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_0--n2_1",
+      "from": "n2_0",
+      "to": "n2_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_1--n2_0",
+      "from": "n2_1",
+      "to": "n2_0",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_0--n3_1",
+      "from": "n3_0",
+      "to": "n3_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_1--n3_0",
+      "from": "n3_1",
+      "to": "n3_0",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_0--n5_0",
+      "from": "n4_0",
+      "to": "n5_0",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_0--n4_0",
+      "from": "n5_0",
+      "to": "n4_0",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_0--n4_1",
+      "from": "n4_0",
+      "to": "n4_1",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_1--n4_0",
+      "from": "n4_1",
+      "to": "n4_0",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_0--n6_0",
+      "from": "n5_0",
+      "to": "n6_0",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_0--n5_0",
+      "from": "n6_0",
+      "to": "n5_0",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_0--n5_1",
+      "from": "n5_0",
+      "to": "n5_1",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_1--n5_0",
+      "from": "n5_1",
+      "to": "n5_0",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_0--n7_0",
+      "from": "n6_0",
+      "to": "n7_0",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_0--n6_0",
+      "from": "n7_0",
+      "to": "n6_0",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_0--n6_1",
+      "from": "n6_0",
+      "to": "n6_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_1--n6_0",
+      "from": "n6_1",
+      "to": "n6_0",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_0--n8_0",
+      "from": "n7_0",
+      "to": "n8_0",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_0--n7_0",
+      "from": "n8_0",
+      "to": "n7_0",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_0--n7_1",
+      "from": "n7_0",
+      "to": "n7_1",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_1--n7_0",
+      "from": "n7_1",
+      "to": "n7_0",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_0--n8_1",
+      "from": "n8_0",
+      "to": "n8_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_1--n8_0",
+      "from": "n8_1",
+      "to": "n8_0",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_1--n1_1",
+      "from": "n0_1",
+      "to": "n1_1",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_1--n0_1",
+      "from": "n1_1",
+      "to": "n0_1",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_1--n0_2",
+      "from": "n0_1",
+      "to": "n0_2",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_2--n0_1",
+      "from": "n0_2",
+      "to": "n0_1",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_1--n2_1",
+      "from": "n1_1",
+      "to": "n2_1",
+      "seconds": 1260,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_1--n1_1",
+      "from": "n2_1",
+      "to": "n1_1",
+      "seconds": 1260,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_1--n1_2",
+      "from": "n1_1",
+      "to": "n1_2",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_2--n1_1",
+      "from": "n1_2",
+      "to": "n1_1",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_1--n3_1",
+      "from": "n2_1",
+      "to": "n3_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_1--n2_1",
+      "from": "n3_1",
+      "to": "n2_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_1--n2_2",
+      "from": "n2_1",
+      "to": "n2_2",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_2--n2_1",
+      "from": "n2_2",
+      "to": "n2_1",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_1--n4_1",
+      "from": "n3_1",
+      "to": "n4_1",
+      "seconds": 1260,
+      "risk_group": "bridge-1"
+    },
+    {
+      "id": "n4_1--n3_1",
+      "from": "n4_1",
+      "to": "n3_1",
+      "seconds": 1260,
+      "risk_group": "bridge-1"
+    },
+    {
+      "id": "n3_1--n3_2",
+      "from": "n3_1",
+      "to": "n3_2",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_2--n3_1",
+      "from": "n3_2",
+      "to": "n3_1",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_1--n5_1",
+      "from": "n4_1",
+      "to": "n5_1",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_1--n4_1",
+      "from": "n5_1",
+      "to": "n4_1",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_1--n4_2",
+      "from": "n4_1",
+      "to": "n4_2",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_2--n4_1",
+      "from": "n4_2",
+      "to": "n4_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_1--n6_1",
+      "from": "n5_1",
+      "to": "n6_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_1--n5_1",
+      "from": "n6_1",
+      "to": "n5_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_1--n5_2",
+      "from": "n5_1",
+      "to": "n5_2",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_2--n5_1",
+      "from": "n5_2",
+      "to": "n5_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_1--n7_1",
+      "from": "n6_1",
+      "to": "n7_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_1--n6_1",
+      "from": "n7_1",
+      "to": "n6_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_1--n6_2",
+      "from": "n6_1",
+      "to": "n6_2",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_2--n6_1",
+      "from": "n6_2",
+      "to": "n6_1",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_1--n8_1",
+      "from": "n7_1",
+      "to": "n8_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_1--n7_1",
+      "from": "n8_1",
+      "to": "n7_1",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_1--n7_2",
+      "from": "n7_1",
+      "to": "n7_2",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_2--n7_1",
+      "from": "n7_2",
+      "to": "n7_1",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_1--n8_2",
+      "from": "n8_1",
+      "to": "n8_2",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_2--n8_1",
+      "from": "n8_2",
+      "to": "n8_1",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_2--n1_2",
+      "from": "n0_2",
+      "to": "n1_2",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_2--n0_2",
+      "from": "n1_2",
+      "to": "n0_2",
+      "seconds": 780,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_2--n0_3",
+      "from": "n0_2",
+      "to": "n0_3",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_3--n0_2",
+      "from": "n0_3",
+      "to": "n0_2",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_2--n2_2",
+      "from": "n1_2",
+      "to": "n2_2",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_2--n1_2",
+      "from": "n2_2",
+      "to": "n1_2",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_2--n1_3",
+      "from": "n1_2",
+      "to": "n1_3",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n1_3--n1_2",
+      "from": "n1_3",
+      "to": "n1_2",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_2--n3_2",
+      "from": "n2_2",
+      "to": "n3_2",
+      "seconds": 1260,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_2--n2_2",
+      "from": "n3_2",
+      "to": "n2_2",
+      "seconds": 1260,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_2--n2_3",
+      "from": "n2_2",
+      "to": "n2_3",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n2_3--n2_2",
+      "from": "n2_3",
+      "to": "n2_2",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_2--n3_3",
+      "from": "n3_2",
+      "to": "n3_3",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n3_3--n3_2",
+      "from": "n3_3",
+      "to": "n3_2",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_2--n5_2",
+      "from": "n4_2",
+      "to": "n5_2",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_2--n4_2",
+      "from": "n5_2",
+      "to": "n4_2",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_2--n4_3",
+      "from": "n4_2",
+      "to": "n4_3",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n4_3--n4_2",
+      "from": "n4_3",
+      "to": "n4_2",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_2--n6_2",
+      "from": "n5_2",
+      "to": "n6_2",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_2--n5_2",
+      "from": "n6_2",
+      "to": "n5_2",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_2--n5_3",
+      "from": "n5_2",
+      "to": "n5_3",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n5_3--n5_2",
+      "from": "n5_3",
+      "to": "n5_2",
+      "seconds": 1200,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_2--n7_2",
+      "from": "n6_2",
+      "to": "n7_2",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_2--n6_2",
+      "from": "n7_2",
+      "to": "n6_2",
+      "seconds": 1020,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_2--n6_3",
+      "from": "n6_2",
+      "to": "n6_3",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n6_3--n6_2",
+      "from": "n6_3",
+      "to": "n6_2",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_2--n8_2",
+      "from": "n7_2",
+      "to": "n8_2",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_2--n7_2",
+      "from": "n8_2",
+      "to": "n7_2",
+      "seconds": 540,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_2--n7_3",
+      "from": "n7_2",
+      "to": "n7_3",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n7_3--n7_2",
+      "from": "n7_3",
+      "to": "n7_2",
+      "seconds": 720,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_2--n8_3",
+      "from": "n8_2",
+      "to": "n8_3",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n8_3--n8_2",
+      "from": "n8_3",
+      "to": "n8_2",
+      "seconds": 960,
+      "risk_group": "local-road"
+    },
+    {
+      "id": "n0_3--n1_3",
+      "from": "n0_3",
+      "to": "n1_3",
+      "seconds": 780,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n1_3--n0_3",
+      "from": "n1_3",
+      "to": "n0_3",
+      "seconds": 780,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n0_3--n0_4",
+      "from": "n0_3",
+      "to": "n0_4",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n0_4--n0_3",
+      "from": "n0_4",
+      "to": "n0_3",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n1_3--n2_3",
+      "from": "n1_3",
+      "to": "n2_3",
+      "seconds": 780,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n2_3--n1_3",
+      "from": "n2_3",
+      "to": "n1_3",
+      "seconds": 780,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n1_3--n1_4",
+      "from": "n1_3",
+      "to": "n1_4",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n1_4--n1_3",
+      "from": "n1_4",
+      "to": "n1_3",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n2_3--n3_3",
+      "from": "n2_3",
+      "to": "n3_3",
+      "seconds": 1020,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n3_3--n2_3",
+      "from": "n3_3",
+      "to": "n2_3",
+      "seconds": 1020,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n2_3--n2_4",
+      "from": "n2_3",
+      "to": "n2_4",
+      "seconds": 960,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n2_4--n2_3",
+      "from": "n2_4",
+      "to": "n2_3",
+      "seconds": 960,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n3_3--n4_3",
+      "from": "n3_3",
+      "to": "n4_3",
+      "seconds": 1020,
+      "risk_group": "bridge-3"
+    },
+    {
+      "id": "n4_3--n3_3",
+      "from": "n4_3",
+      "to": "n3_3",
+      "seconds": 1020,
+      "risk_group": "bridge-3"
+    },
+    {
+      "id": "n3_3--n3_4",
+      "from": "n3_3",
+      "to": "n3_4",
+      "seconds": 720,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n3_4--n3_3",
+      "from": "n3_4",
+      "to": "n3_3",
+      "seconds": 720,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n4_3--n5_3",
+      "from": "n4_3",
+      "to": "n5_3",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n5_3--n4_3",
+      "from": "n5_3",
+      "to": "n4_3",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n4_3--n4_4",
+      "from": "n4_3",
+      "to": "n4_4",
+      "seconds": 720,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n4_4--n4_3",
+      "from": "n4_4",
+      "to": "n4_3",
+      "seconds": 720,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n5_3--n6_3",
+      "from": "n5_3",
+      "to": "n6_3",
+      "seconds": 540,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n6_3--n5_3",
+      "from": "n6_3",
+      "to": "n5_3",
+      "seconds": 540,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n5_3--n5_4",
+      "from": "n5_3",
+      "to": "n5_4",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n5_4--n5_3",
+      "from": "n5_4",
+      "to": "n5_3",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n6_3--n7_3",
+      "from": "n6_3",
+      "to": "n7_3",
+      "seconds": 780,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n7_3--n6_3",
+      "from": "n7_3",
+      "to": "n6_3",
+      "seconds": 780,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n6_3--n6_4",
+      "from": "n6_3",
+      "to": "n6_4",
+      "seconds": 720,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n6_4--n6_3",
+      "from": "n6_4",
+      "to": "n6_3",
+      "seconds": 720,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n7_3--n8_3",
+      "from": "n7_3",
+      "to": "n8_3",
+      "seconds": 1020,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n8_3--n7_3",
+      "from": "n8_3",
+      "to": "n7_3",
+      "seconds": 1020,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n7_3--n7_4",
+      "from": "n7_3",
+      "to": "n7_4",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n7_4--n7_3",
+      "from": "n7_4",
+      "to": "n7_3",
+      "seconds": 1200,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n8_3--n8_4",
+      "from": "n8_3",
+      "to": "n8_4",
+      "seconds": 960,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n8_4--n8_3",
+      "from": "n8_4",
+      "to": "n8_3",
+      "seconds": 960,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n0_4--n1_4",
+      "from": "n0_4",
+      "to": "n1_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n1_4--n0_4",
+      "from": "n1_4",
+      "to": "n0_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n1_4--n2_4",
+      "from": "n1_4",
+      "to": "n2_4",
+      "seconds": 540,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n2_4--n1_4",
+      "from": "n2_4",
+      "to": "n1_4",
+      "seconds": 540,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n2_4--n3_4",
+      "from": "n2_4",
+      "to": "n3_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n3_4--n2_4",
+      "from": "n3_4",
+      "to": "n2_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n4_4--n5_4",
+      "from": "n4_4",
+      "to": "n5_4",
+      "seconds": 540,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n5_4--n4_4",
+      "from": "n5_4",
+      "to": "n4_4",
+      "seconds": 540,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n5_4--n6_4",
+      "from": "n5_4",
+      "to": "n6_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n6_4--n5_4",
+      "from": "n6_4",
+      "to": "n5_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n6_4--n7_4",
+      "from": "n6_4",
+      "to": "n7_4",
+      "seconds": 1020,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n7_4--n6_4",
+      "from": "n7_4",
+      "to": "n6_4",
+      "seconds": 1020,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n7_4--n8_4",
+      "from": "n7_4",
+      "to": "n8_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    },
+    {
+      "id": "n8_4--n7_4",
+      "from": "n8_4",
+      "to": "n7_4",
+      "seconds": 1260,
+      "risk_group": "lowland"
+    }
+  ],
+  "villages": [
+    {
+      "id": "V01",
+      "name": "Demo Village V01",
+      "node": "n0_0",
+      "population": 2224,
+      "priority_group": true
+    },
+    {
+      "id": "V02",
+      "name": "Demo Village V02",
+      "node": "n1_0",
+      "population": 5068,
+      "priority_group": false
+    },
+    {
+      "id": "V03",
+      "name": "Demo Village V03",
+      "node": "n2_0",
+      "population": 5077,
+      "priority_group": false
+    },
+    {
+      "id": "V04",
+      "name": "Demo Village V04",
+      "node": "n3_0",
+      "population": 2470,
+      "priority_group": false
+    },
+    {
+      "id": "V05",
+      "name": "Demo Village V05",
+      "node": "n4_0",
+      "population": 4859,
+      "priority_group": false
+    },
+    {
+      "id": "V06",
+      "name": "Demo Village V06",
+      "node": "n5_0",
+      "population": 4303,
+      "priority_group": false
+    },
+    {
+      "id": "V07",
+      "name": "Demo Village V07",
+      "node": "n6_0",
+      "population": 2531,
+      "priority_group": false
+    },
+    {
+      "id": "V08",
+      "name": "Demo Village V08",
+      "node": "n7_0",
+      "population": 3057,
+      "priority_group": false
+    },
+    {
+      "id": "V09",
+      "name": "Demo Village V09",
+      "node": "n8_0",
+      "population": 2884,
+      "priority_group": true
+    },
+    {
+      "id": "V10",
+      "name": "Demo Village V10",
+      "node": "n0_1",
+      "population": 1955,
+      "priority_group": true
+    },
+    {
+      "id": "V11",
+      "name": "Demo Village V11",
+      "node": "n1_1",
+      "population": 765,
+      "priority_group": false
+    },
+    {
+      "id": "V12",
+      "name": "Demo Village V12",
+      "node": "n2_1",
+      "population": 3821,
+      "priority_group": false
+    },
+    {
+      "id": "V13",
+      "name": "Demo Village V13",
+      "node": "n3_1",
+      "population": 3611,
+      "priority_group": false
+    },
+    {
+      "id": "V14",
+      "name": "Demo Village V14",
+      "node": "n4_1",
+      "population": 2499,
+      "priority_group": false
+    },
+    {
+      "id": "V15",
+      "name": "Demo Village V15",
+      "node": "n5_1",
+      "population": 4735,
+      "priority_group": false
+    },
+    {
+      "id": "V16",
+      "name": "Demo Village V16",
+      "node": "n6_1",
+      "population": 3889,
+      "priority_group": false
+    },
+    {
+      "id": "V17",
+      "name": "Demo Village V17",
+      "node": "n7_1",
+      "population": 3605,
+      "priority_group": false
+    },
+    {
+      "id": "V18",
+      "name": "Demo Village V18",
+      "node": "n8_1",
+      "population": 3291,
+      "priority_group": true
+    },
+    {
+      "id": "V19",
+      "name": "Demo Village V19",
+      "node": "n0_2",
+      "population": 1260,
+      "priority_group": true
+    },
+    {
+      "id": "V20",
+      "name": "Demo Village V20",
+      "node": "n1_2",
+      "population": 4314,
+      "priority_group": false
+    },
+    {
+      "id": "V21",
+      "name": "Demo Village V21",
+      "node": "n2_2",
+      "population": 4732,
+      "priority_group": false
+    },
+    {
+      "id": "V22",
+      "name": "Demo Village V22",
+      "node": "n3_2",
+      "population": 2806,
+      "priority_group": false
+    },
+    {
+      "id": "V23",
+      "name": "Demo Village V23",
+      "node": "n4_2",
+      "population": 1157,
+      "priority_group": false
+    },
+    {
+      "id": "V24",
+      "name": "Demo Village V24",
+      "node": "n5_2",
+      "population": 3495,
+      "priority_group": false
+    },
+    {
+      "id": "V25",
+      "name": "Demo Village V25",
+      "node": "n6_2",
+      "population": 4216,
+      "priority_group": false
+    },
+    {
+      "id": "V26",
+      "name": "Demo Village V26",
+      "node": "n7_2",
+      "population": 2334,
+      "priority_group": false
+    },
+    {
+      "id": "V27",
+      "name": "Demo Village V27",
+      "node": "n8_2",
+      "population": 3944,
+      "priority_group": true
+    },
+    {
+      "id": "V28",
+      "name": "Demo Village V28",
+      "node": "n0_3",
+      "population": 4056,
+      "priority_group": true
+    },
+    {
+      "id": "V29",
+      "name": "Demo Village V29",
+      "node": "n1_3",
+      "population": 2440,
+      "priority_group": false
+    },
+    {
+      "id": "V30",
+      "name": "Demo Village V30",
+      "node": "n2_3",
+      "population": 5315,
+      "priority_group": false
+    },
+    {
+      "id": "V31",
+      "name": "Demo Village V31",
+      "node": "n3_3",
+      "population": 5254,
+      "priority_group": false
+    },
+    {
+      "id": "V32",
+      "name": "Demo Village V32",
+      "node": "n4_3",
+      "population": 2714,
+      "priority_group": false
+    },
+    {
+      "id": "V33",
+      "name": "Demo Village V33",
+      "node": "n5_3",
+      "population": 4035,
+      "priority_group": false
+    },
+    {
+      "id": "V34",
+      "name": "Demo Village V34",
+      "node": "n6_3",
+      "population": 4530,
+      "priority_group": false
+    },
+    {
+      "id": "V35",
+      "name": "Demo Village V35",
+      "node": "n7_3",
+      "population": 3395,
+      "priority_group": false
+    },
+    {
+      "id": "V36",
+      "name": "Demo Village V36",
+      "node": "n8_3",
+      "population": 1034,
+      "priority_group": true
+    },
+    {
+      "id": "V37",
+      "name": "Demo Village V37",
+      "node": "n0_4",
+      "population": 768,
+      "priority_group": true
+    },
+    {
+      "id": "V38",
+      "name": "Demo Village V38",
+      "node": "n1_4",
+      "population": 5318,
+      "priority_group": false
+    },
+    {
+      "id": "V39",
+      "name": "Demo Village V39",
+      "node": "n2_4",
+      "population": 1394,
+      "priority_group": false
+    },
+    {
+      "id": "V40",
+      "name": "Demo Village V40",
+      "node": "n3_4",
+      "population": 1192,
+      "priority_group": false
+    },
+    {
+      "id": "V41",
+      "name": "Demo Village V41",
+      "node": "n4_4",
+      "population": 1600,
+      "priority_group": false
+    },
+    {
+      "id": "V42",
+      "name": "Demo Village V42",
+      "node": "n5_4",
+      "population": 4544,
+      "priority_group": false
+    },
+    {
+      "id": "V43",
+      "name": "Demo Village V43",
+      "node": "n6_4",
+      "population": 2366,
+      "priority_group": false
+    },
+    {
+      "id": "V44",
+      "name": "Demo Village V44",
+      "node": "n7_4",
+      "population": 3793,
+      "priority_group": false
+    },
+    {
+      "id": "V45",
+      "name": "Demo Village V45",
+      "node": "n8_4",
+      "population": 4296,
+      "priority_group": true
+    }
+  ],
+  "facilities": [
+    {
+      "id": "F1",
+      "name": "Demo Hospital F1",
+      "node": "n1_1",
+      "type": "Hospital",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "name": "Demo Hospital F2",
+      "node": "n5_1",
+      "type": "Hospital",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "F3",
+      "name": "Demo Hospital F3",
+      "node": "n7_3",
+      "type": "Hospital",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "available",
+          "verified_at": "2026-10-01T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "F4",
+      "name": "Demo Hospital F4",
+      "node": "n1_4",
+      "type": "Hospital",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "P1",
+      "name": "Demo Hospital P1",
+      "node": "n3_0",
+      "type": "PHC",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "name": "Demo Hospital P2",
+      "node": "n6_4",
+      "type": "PHC",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "name": "Demo Hospital P3",
+      "node": "n8_0",
+      "type": "PHC",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "available",
+          "verified_at": "2026-10-01T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "U1",
+      "facility_id": "P1",
+      "cost_units": 2,
+      "feasible": true,
+      "upgrades": [
+        "antivenom"
+      ]
+    },
+    {
+      "id": "U2",
+      "facility_id": "P2",
+      "cost_units": 3,
+      "feasible": true,
+      "upgrades": [
+        "antivenom"
+      ]
+    },
+    {
+      "id": "U3",
+      "facility_id": "P3",
+      "cost_units": 4,
+      "feasible": true,
+      "upgrades": [
+        "antivenom"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "f2-stockout",
+      "failed_capabilities": {
+        "F2": [
+          "antivenom"
+        ]
+      }
+    },
+    {
+      "id": "f3-ventilator-failure",
+      "failed_capabilities": {
+        "F3": [
+          "ventilation"
+        ]
+      }
+    },
+    {
+      "id": "both-bridges-closed",
+      "closed_risk_groups": [
+        "bridge-1",
+        "bridge-3"
+      ]
+    },
+    {
+      "id": "lowland-delay",
+      "speed_factors": {
+        "lowland": 180
+      }
+    },
+    {
+      "id": "f2-power-failure",
+      "failed_capabilities": {
+        "F2": [
+          "power"
+        ]
+      }
+    }
+  ]
+}

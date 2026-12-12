@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {probeHealth,createLatestProbe} from './connectivity.mjs';
+const good={service:'snakebite-readiness',status:'ok',nonce:'n',schema_version:1,server_time:'2026-12-12T00:00:00Z'};
+const resp=(body,status=200,type='application/json')=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':type}});
+test('real probe contract and no-store',async()=>{const result=await probeHealth({nonce:'n',fetchImpl:async(url,opt)=>{assert.match(url,/nonce=n/);assert.equal(opt.cache,'no-store');return resp(good)}});assert.equal(result.status,'reachable');assert.equal(result.voice_signal,'unknown')});
+test('wrong nonce',async()=>assert.equal((await probeHealth({nonce:'n',fetchImpl:async()=>resp({...good,nonce:'wrong'})})).status,'unverified_response'));
+test('HTML captive portal',async()=>assert.equal((await probeHealth({nonce:'n',fetchImpl:async()=>new Response('<html>login</html>',{headers:{'Content-Type':'text/html'}})})).status,'unverified_response'));
+test('503',async()=>assert.equal((await probeHealth({nonce:'n',fetchImpl:async()=>resp({},503)})).reason,'http_503'));
+test('timeout abort',async()=>assert.equal((await probeHealth({nonce:'n',timeoutMs:10,fetchImpl:async(_,o)=>new Promise((_,rej)=>o.signal.addEventListener('abort',()=>rej(new Error('aborted'))))})).reason,'timeout'));
+test('network error',async()=>assert.equal((await probeHealth({nonce:'n',fetchImpl:async()=>{throw new Error('offline')}})).reason,'network_error'));
+test('out-of-order completion ignored',async()=>{const seen=[];let first;const m=createLatestProbe(x=>seen.push(x),({tag})=>tag==='A'?new Promise(r=>first=r):Promise.resolve('B'));const a=m.check({tag:'A'});await m.check({tag:'B'});first('A');await a;assert.deepEqual(seen,['B'])});

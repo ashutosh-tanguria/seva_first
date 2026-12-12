@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "dataset_id": "stockout-six",
+  "mode": "synthetic",
+  "coordinate_system": "schematic_xy",
+  "as_of": "2026-12-12T00:00:00Z",
+  "description": "Invented topology, people, capability records and costs. Not a real location or clinical directory.",
+  "freshness_days": {
+    "antivenom": 30,
+    "ventilation": 30,
+    "dialysis": 30,
+    "trained_staff": 30,
+    "emergency_24h": 30,
+    "oxygen": 30,
+    "airway_support": 30,
+    "power": 30,
+    "receiving": 30,
+    "ambulance": 30
+  },
+  "nodes": [
+    {
+      "id": "v1",
+      "x": 10,
+      "y": 55
+    },
+    {
+      "id": "v2",
+      "x": 25,
+      "y": 85
+    },
+    {
+      "id": "v3",
+      "x": 15,
+      "y": 10
+    },
+    {
+      "id": "v4",
+      "x": 88,
+      "y": 42
+    },
+    {
+      "id": "v5",
+      "x": 90,
+      "y": 85
+    },
+    {
+      "id": "v6",
+      "x": 58,
+      "y": 8
+    },
+    {
+      "id": "j",
+      "x": 38,
+      "y": 55
+    },
+    {
+      "id": "f1",
+      "x": 27,
+      "y": 25
+    },
+    {
+      "id": "f2",
+      "x": 76,
+      "y": 65
+    }
+  ],
+  "edges": [
+    {
+      "id": "v1--j",
+      "from": "v1",
+      "to": "j",
+      "seconds": 480,
+      "risk_group": ""
+    },
+    {
+      "id": "j--v1",
+      "from": "j",
+      "to": "v1",
+      "seconds": 480,
+      "risk_group": ""
+    },
+    {
+      "id": "v2--j",
+      "from": "v2",
+      "to": "j",
+      "seconds": 720,
+      "risk_group": ""
+    },
+    {
+      "id": "j--v2",
+      "from": "j",
+      "to": "v2",
+      "seconds": 720,
+      "risk_group": ""
+    },
+    {
+      "id": "j--f1",
+      "from": "j",
+      "to": "f1",
+      "seconds": 600,
+      "risk_group": ""
+    },
+    {
+      "id": "v3--f1",
+      "from": "v3",
+      "to": "f1",
+      "seconds": 720,
+      "risk_group": ""
+    },
+    {
+      "id": "j--f2",
+      "from": "j",
+      "to": "f2",
+      "seconds": 1920,
+      "risk_group": "shared-road"
+    },
+    {
+      "id": "f2--j",
+      "from": "f2",
+      "to": "j",
+      "seconds": 1920,
+      "risk_group": "shared-road"
+    },
+    {
+      "id": "v4--f2",
+      "from": "v4",
+      "to": "f2",
+      "seconds": 600,
+      "risk_group": ""
+    },
+    {
+      "id": "f2--v4",
+      "from": "f2",
+      "to": "v4",
+      "seconds": 600,
+      "risk_group": ""
+    },
+    {
+      "id": "v5--f2",
+      "from": "v5",
+      "to": "f2",
+      "seconds": 840,
+      "risk_group": ""
+    },
+    {
+      "id": "f2--v5",
+      "from": "f2",
+      "to": "v5",
+      "seconds": 840,
+      "risk_group": ""
+    },
+    {
+      "id": "v6--f2",
+      "from": "v6",
+      "to": "f2",
+      "seconds": 2700,
+      "risk_group": ""
+    },
+    {
+      "id": "f2--v6",
+      "from": "f2",
+      "to": "v6",
+      "seconds": 2700,
+      "risk_group": ""
+    }
+  ],
+  "villages": [
+    {
+      "id": "V1",
+      "name": "Demo Village V1",
+      "node": "v1",
+      "population": 1800,
+      "priority_group": false
+    },
+    {
+      "id": "V2",
+      "name": "Demo Village V2",
+      "node": "v2",
+      "population": 2300,
+      "priority_group": false
+    },
+    {
+      "id": "V3",
+      "name": "Demo Village V3",
+      "node": "v3",
+      "population": 900,
+      "priority_group": true
+    },
+    {
+      "id": "V4",
+      "name": "Demo Village V4",
+      "node": "v4",
+      "population": 1700,
+      "priority_group": false
+    },
+    {
+      "id": "V5",
+      "name": "Demo Village V5",
+      "node": "v5",
+      "population": 1200,
+      "priority_group": false
+    },
+    {
+      "id": "V6",
+      "name": "Demo Village V6",
+      "node": "v6",
+      "population": 1500,
+      "priority_group": false
+    }
+  ],
+  "facilities": [
+    {
+      "id": "F1",
+      "name": "Demo Hospital F1",
+      "node": "f1",
+      "type": "Hospital",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "name": "Demo Hospital F2",
+      "node": "f2",
+      "type": "Hospital",
+      "contact": null,
+      "capabilities": {
+        "antivenom": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ventilation": {
+          "state": "unavailable",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "dialysis": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        },
+        "trained_staff": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "emergency_24h": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "oxygen": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "airway_support": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "power": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "receiving": {
+          "state": "available",
+          "verified_at": "2026-12-03T00:00:00Z",
+          "source": "SYNTHETIC_FIXTURE"
+        },
+        "ambulance": {
+          "state": "unknown",
+          "verified_at": null,
+          "source": null
+        }
+      }
+    }
+  ],
+  "candidates": [],
+  "scenarios": [
+    {
+      "id": "f1-stockout",
+      "failed_capabilities": {
+        "F1": [
+          "antivenom"
+        ]
+      }
+    },
+    {
+      "id": "shared-road-closed",
+      "closed_risk_groups": [
+        "shared-road"
+      ]
+    }
+  ]
+}

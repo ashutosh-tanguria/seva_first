@@ -1,0 +1,22 @@
+# 05 — Data acquisition, schema and verification
+
+## Three layers of evidence
+A) historical aggregate research and news (read-only sources, never used as live readiness). B) synthetic dataset for demo (invented nodes, names, populations, capabilities, timestamps, cost units). C) real authorized facility data + licensed geography (future pilot, unavailable in pack). Do not combine B and C as real readiness. Public facility names can establish existence/location only, not care capacity. Use synthetic geometry label for all supplied fixtures. Keep originals immutable, transformation logs and source IDs; use no sensitive patient data.
+
+| Data | Source / acquisition | Required controls |
+|---|---|---|
+| Facility list | Paschim Medinipur official directory + health office list, OSM optional cross-check | Unique official ID, match names/type/coordinate, cross-boundary receiving facilities, provenance, no clinical inference |
+| Readiness | Authorized facility in-charge/pharmacist checklist, review by qualified health officer | field-level source, time, available/unavailable/unknown/conflict, functional staffing/oxygen/airway/ventilation/dialysis/power/receiving, approval status; public official contacts only with permission |
+| Village population | Census 2011 district handbook Part B and village directory Part A | IDs, year, boundaries, distinct totals, current district changes; unknown population not zero |
+| WorldPop | Supplementary gridded estimates | version/year/resolution/licence, zonal aggregation to verified village geometry, no double-count with Census, uncertainty separate |
+| Roads | Licensed OSM extract (Geofabrik or authorized extract) | dataset date, ODbL attribution, direction/restrictions/access/surface/length; no scraping public tile server for offline cache, graph buffer across boundary |
+| Disruption | Approved road closure/flood authority records, timed observations | scenario source, timestamp, geometry, no random 'live flood' layer |
+| Trips | Approved 20+ timed route observations, no patient identifiers | anonymized route IDs, mode, date, conditions, observed duration, safety, avoid emergency travel interference |
+
+Use `schemas/snapshot.schema.json` for structural validation and engine semantic checks. Node coordinates are local 0–100 XY schematic; don't interpret as WGS84. Future real import uses separately validated geometry profile with lon/lat order and CRS, licenses, non-overlap and coordinate bounds; do not make current oracle accept real mode. `facility.capabilities` contains one record per required field; `verified_at` is observation date not ingestion date; `source` string references approved record ID in real pilot. Store history in append-only verification events, review status, actor role ID, before/after, reason, server timestamp. Use revision IDs/If-Match to reject stale edits. Conflict unresolved => conflicting/unknown, no last-write-wins for clinical info. Publish new version after verifier review. Demo edits can be local and visibly simulated; do not relabel as survey. Official contacts blank/null in demo; render 'Not provided in demonstration' not bogus digits.
+
+## Import and export
+CSV staging: parse types and encodings, preview changes/errors, normalize Unicode, validate ID uniqueness, graph endpoints, valid status and dates, reject or quarantine malformed rows, no silent coercion of empty to zero. Export CSV injection guard for fields beginning = + - @ tab CR, quote delimiters and use UTF-8. Preserve data lineage in report header, date and mode. Exports never mix scenario and baseline directory. For public source licensing, record OSM attribution, dataset licensing, news and image rights. No public map tile scraping or bulk caching without permission. Do not distribute original news images publicly beyond internal review unless reuse allowed; link to source in public build. Real contact details and internal inventory require authorization.
+
+## Field update frequency
+Original proposal monthly refresh, 30-day stale warning. Critical stockout, equipment failure, service closure should be event-driven when feasible; monthly reconciliation not guarantee. Reverify per-field, record true observation time. Treat older unavailable as stale/uncertain, not fresh no. Keep official update responsibility, escalation channel and replacement printed card workflow. Last-sync != last-verified != current availability. Print version and recheck warning; avoid delay in urgent care. No direct symptom routing.

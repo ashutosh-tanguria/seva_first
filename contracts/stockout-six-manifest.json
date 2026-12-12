@@ -1,0 +1,16 @@
+{
+  "dataset_id": "stockout-six",
+  "version": 1,
+  "schema_version": 1,
+  "min_app_schema": 1,
+  "mode": "synthetic",
+  "as_of": "2026-12-12T00:00:00Z",
+  "entries": [
+    {
+      "path": "/api/snapshots/60432674cb26820a5c1f0fcf84bc06a780fdf4af1c26ae67ee00bcc067c80936.json",
+      "sha256": "60432674cb26820a5c1f0fcf84bc06a780fdf4af1c26ae67ee00bcc067c80936",
+      "bytes": 7217,
+      "kind": "snapshot"
+    }
+  ]
+}
