@@ -1,5 +1,5 @@
 const cacheName = 'atlas-shell-' + BUILD;
-const routes = new Set(['/', '/planner', '/offline', '/community', '/evidence']);
+const routes = new Set(['/', '/planner', '/offline', '/community', '/field', '/evidence']);
 const integrityRequest = path => new Request(path, { cache: 'reload', integrity: INTEGRITY[path] });
 async function verifiedAsset(cache, path) {
   const response = await cache.match(path);

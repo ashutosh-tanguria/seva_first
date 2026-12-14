@@ -47,7 +47,7 @@ test('E18/E21 rejects a corrupted shell and recovers with matching production as
     await cache.put('/index.html', new Response('<p>Broken cached shell</p>', { headers: { 'Content-Type': 'text/html' } }));
   });
   await context.setOffline(true);
-  const response = await page.goto('/community');
+  const response = await page.goto('/field');
   expect(response?.status()).toBe(503);
   await expect(page.locator('body')).toContainText('Offline shell unavailable');
   await context.setOffline(false);
@@ -56,7 +56,7 @@ test('E18/E21 rejects a corrupted shell and recovers with matching production as
   await page.getByRole('button', { name: 'Repair offline shell' }).click();
   await expect(page.getByText('Offline shell repaired.')).toBeVisible();
   await context.setOffline(true);
-  await page.goto('/community');
+  await page.goto('/field');
   await expect(page.getByText('Saved offline directory')).toBeVisible();
 });
 
@@ -65,7 +65,7 @@ test('E21 browser storage denial leaves the community empty', async ({ page, bro
   await page.addInitScript(() => {
     Object.defineProperty(window, 'indexedDB', { get() { throw new DOMException('Storage denied.', 'SecurityError'); } });
   });
-  await page.goto('/community');
+  await page.goto('/field');
   await expect(page.getByText('Browser storage is unavailable. Use previously distributed printed information.')).toBeVisible();
   await expect(page.locator('[data-facility]')).toHaveCount(0);
 });
@@ -82,16 +82,16 @@ test('E27 the production API is read-only and returns only listed content-addres
   expect(blob.headers()['cache-control']).toContain('immutable');
   const page = await request.get('/community');
   expect(page.headers()['content-security-policy']).toContain("script-src 'self';");
-  expect(page.headers()['permissions-policy']).toContain('geolocation=()');
+  expect(page.headers()['permissions-policy']).toContain('geolocation=(self)');
 });
 
 test('E26 community zoom at 360px keeps the urgent message and manual search usable', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await installAtlas(page);
-  await page.goto('/community');
+  await page.goto('/field');
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await expect(page.getByText('Known or suspected snakebite? Seek urgent medical assessment now.')).toBeVisible();
-  const search = page.getByRole('searchbox');
+  const search = page.getByRole('searchbox', { name: 'Find your demonstration village' });
   await search.focus();
   await page.keyboard.type('V01');
   await page.keyboard.press('Enter');
@@ -111,9 +111,9 @@ test('E17 persists the shell and verified Atlas across a full Chromium process r
     const reopened = await playwright.chromium.launchPersistentContext(profile, { baseURL: 'http://127.0.0.1:4173', offline: true });
     try {
       const page = reopened.pages()[0];
-      await page.goto('/community');
+      await page.goto('/field');
       await expect(page.getByText('Saved offline directory')).toBeVisible();
-      await expect(page.getByRole('searchbox')).toBeVisible();
+      await expect(page.getByRole('searchbox', { name: 'Find your demonstration village' })).toBeVisible();
     } finally { await reopened.close(); }
   } finally { await rm(profile, { recursive: true, force: true }); }
 });

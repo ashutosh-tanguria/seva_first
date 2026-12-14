@@ -35,7 +35,7 @@ test('E14–E20 real publisher restart, offline planner, interrupted sync, valid
     await exited;
   }
   const body = page.locator('body');
-  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence' : testInfo.outputPath();
+  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence/experience' : testInfo.outputPath();
   await page.setViewportSize({ width: 1440, height: 900 });
   try {
     await start(1);
@@ -51,7 +51,7 @@ test('E14–E20 real publisher restart, offline planner, interrupted sync, valid
     await page.screenshot({ path: `${evidence}/network-outage.png` });
     await expect(body).toContainText('Offline package ready');
     await context.setOffline(true);
-    await page.goto(origin + '/planner');
+    await page.goto(origin + '/planner#coverage');
     await expect(page.getByRole('group', { name: 'Schematic road network' })).toBeVisible();
     await page.getByRole('button', { name: '45 min', exact: true }).click();
     await expect(page.getByRole('button', { name: '45 min', exact: true })).toHaveAttribute('aria-pressed', 'true');

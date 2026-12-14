@@ -1,8 +1,8 @@
 # Readiness Atlas
 
-The Snakebite Referral Readiness Map for West Bengal is an offline-first, synthetic planning demonstration. It includes a directed road map, dated capability records, failure scenarios, exact resource allocation, and an English/Bengali community directory with printable village cards. Clinical distribution is locked.
+An offline-first local demonstration of the Snakebite Referral Readiness Map. Explore the genuine Ghatal area map, use English, Bengali, or Hindi community and field tools, and evaluate synthetic referral coverage, disruptions and upgrades. Clinical distribution is locked.
 
-## Run the competition demo
+## Run locally
 
 Use Node 22.12 or newer within Node 22.
 
@@ -12,15 +12,13 @@ npm ci
 npm run demo
 ```
 
-Open [Readiness Atlas](http://127.0.0.1:4173/planner). From **Offline packages**, download the default Atlas package and wait for **Offline shell ready** and **Offline package ready**. Open **Community** using the same browser profile.
+- [Community](http://127.0.0.1:4173/community) for the map, healthcare locations, awareness and offline access.
+- [Field tools](http://127.0.0.1:4173/field) for saved demonstration records and a bilingual printable card.
+- [Planner](http://127.0.0.1:4173/planner) for Ghatal geography, synthetic coverage, scenarios and optimization.
+- [Offline packages](http://127.0.0.1:4173/offline) for reachability, package installation, rollback, repair and reset.
 
-- [Setup, ports and troubleshooting](app/README.md)
-- [Short jury walkthrough and release checklist](docs/DEMO.md)
-- [Handoff and release status](HANDOFF.md)
-- [Verified screenshots, printable cards and test evidence](app/docs/evidence/README.md)
+The packaged web release starts with `node web/app/server/index.mjs` and requires no dependency install. Build a fresh release after the web and Android builds with `app/scripts/package-release.sh`.
 
-## Evidence and data boundaries
+[Setup and troubleshooting](app/README.md) · [Conclave walkthrough](docs/DEMO.md) · [Handoff](HANDOFF.md) · [Release evidence](app/docs/evidence/experience/README.md) · [Android](android/README.md)
 
-Each of the four fictional datasets has its own graph, population, verification records and results. The historical research and prior prototype remain separate from the new fixture results. The [source and scope specification](docs/00-SOURCE-AND-SCOPE.md), [safety wording](docs/07-SAFETY-AND-CONTENT.md), and [source registry](docs/12-REFERENCES.md) govern the demonstration.
-
-The owner’s original presentation and reference material remain local under `reference/`. The distributed root README was updated for the runnable release. Its original is available as `git show b7498cc:README.md`. The original integrity manifest, fixtures, schemas and independent oracle are preserved.
+Real location and district-listed phone data are documented in the [geography source notes](docs/GEOGRAPHY.md). Readiness and population results come from the four synthetic fixtures. The owner’s presentation and research remain local under `reference/`. The supplied historical README is available at `git show b7498cc:README.md`. The original integrity manifest and reference fixtures, schemas and oracle are preserved.

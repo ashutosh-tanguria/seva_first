@@ -38,6 +38,9 @@ const icons = {
   info: 'M12 11v5 M12 8h.01 M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
   download: 'M12 3v12 M8 11l4 4 4-4 M4 16v4h16v-4',
   layers: 'M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5',
+  locate: 'M12 3v3m0 12v3m-9-9h3m12 0h3M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0z M12 12h.01',
+  phone: 'M4 4h5l2 5-3 2a14 14 0 0 0 5 5l2-3 5 2v5h-3C10 20 4 14 4 7z',
+  home: 'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
   close: 'M6 6l12 12 M18 6L6 18',
 };
 export type IconName = keyof typeof icons;

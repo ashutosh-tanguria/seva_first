@@ -62,6 +62,11 @@ export function useOffline() {
   }, [refresh]);
 
   useEffect(() => {
+    if (window.AtlasAndroid) {
+      setShell('Offline shell bundled with Android app');
+      setShellReady(true);
+      return;
+    }
     if (!import.meta.env.PROD || !navigator.serviceWorker) {
       setShell('Offline shell requires the production build and localhost or HTTPS.');
       return;
@@ -203,8 +208,7 @@ export function useOffline() {
     reset: () => run(async () => {
       await resetWorkspace();
       try {
-        localStorage.removeItem('atlas:village');
-        localStorage.removeItem('atlas:language');
+        for (const name of ['village', 'language', 'real-area', 'large-text']) localStorage.removeItem('atlas:' + name);
       } catch { /* optional browser preferences */ }
       return 'Local packages, drafts and publication history cleared. Download the demo pack to start again.';
     }),

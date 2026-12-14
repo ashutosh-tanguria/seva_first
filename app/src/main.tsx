@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useMemo, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { datasets } from './datasets';
 import { baseline, type AccessStatus, type Scenario, type Tier } from './domain/model';
@@ -10,28 +10,43 @@ import { OptimizationPanel } from './planner/OptimizationPanel';
 import { initialView, MapLegend, RoadMap, type Selection } from './planner/RoadMap';
 import { ScenarioLab } from './planner/ScenarioLab';
 import { ReportPanel } from './planner/ReportPanel';
-import { date, Icon, number, percent, scenarioLabel, statusLabels, tierDefaults, tierLabels, type IconName } from './planner/presentation';
+import { date, Icon, number, percent, scenarioLabel, statusLabels, tierDefaults, tierLabels } from './planner/presentation';
 import { usePlannerJob } from './usePlannerJob';
 import { useOffline } from './offline/useOffline';
 import { useConnection } from './offline/connection';
 import { OfflinePage } from './offline/OfflinePage';
-import { Community } from './community/Community';
 import { Evidence } from './planner/Evidence';
 import { RegistryEditor } from './planner/RegistryEditor';
 import type { Installed } from './offline/store';
 import '@fontsource-variable/dm-sans/wght.css';
 import './styles.css';
 
+const Community = lazy(() => import('./community/Community').then(module => ({ default: module.Community })));
+const Geography = lazy(() => import('./geography/GeoWorkspace').then(module => ({ default: module.GeoWorkspace })));
+
 const tabs = {
-  map: 'Coverage map', facilities: 'Facilities', villages: 'Villages', scenarios: 'Scenario lab',
+  geography: 'Ghatal geography', map: 'Coverage map', facilities: 'Facilities', villages: 'Villages', scenarios: 'Scenario lab',
   optimize: 'Optimizer', reports: 'Reports',
-} satisfies Partial<Record<IconName, string>>;
+} as const;
 type Tab = keyof typeof tabs;
+type SelectedTab = 'map' | 'facilities' | 'villages' | 'scenarios';
+function initialTab(): Tab {
+  const match = location.hash.slice(1);
+  if (match === 'coverage') return 'map';
+  if (Object.hasOwn(tabs, match)) return match as Tab;
+  return location.pathname === '/planner' ? 'geography' : 'map';
+}
 type Dataset = (typeof datasets)[number];
+const noUpgrades: readonly string[] = [];
 
 function App() {
   const [index, setIndex] = useState(0);
-  const [tab, setTab] = useState<Tab>('map');
+  const [tab, updateTab] = useState<Tab>(initialTab);
+  function setTab(next: Tab) {
+    updateTab(next);
+    history.replaceState(null, '', '#' + (next === 'map' ? 'coverage' : next));
+    window.scrollTo(0, 0);
+  }
   const offline = useOffline();
   const connection = useConnection(offline.recover);
   const seed = datasets[index];
@@ -39,14 +54,19 @@ function App() {
   const pack = item?.active;
   const dataset: Dataset = pack ? { label: seed.label, version: pack.manifest.version, snapshot: pack.snapshot,
     digest: pack.manifest.entries[0].sha256, source: item.usingLocal ? 'local synthetic publication' : 'publisher package' } : seed;
-  if (location.pathname === '/community') return <Community offline={offline} connection={connection} />;
+  if (location.pathname === '/community' || location.pathname === '/field') return <Suspense fallback={
+    <main className="utility-content" role="status"><p className="small">Synthetic demonstration</p>
+      <h1>Readiness Atlas</h1><p>Known or suspected snakebite requires urgent medical assessment. Seek help without waiting for the app.</p>
+      <a href="tel:112">India emergency number · 112</a></main>}>
+    <Community offline={offline} connection={connection} field={location.pathname === '/field'} />
+  </Suspense>;
   if (location.pathname === '/evidence') return <Evidence />;
   if (location.pathname === '/offline') return <OfflinePage offline={offline} connection={connection} />;
   return <>
-    <a className="skip" href="#main">Skip to planner</a>
+    <a className="skip" href={tab === 'geography' ? '#main' : '#planning-model'}>Skip to planner</a>
     <div className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="#main" onClick={() => setTab('map')}>
+        <a className="brand" href="/planner">
           <span className="brand-mark"><Icon name="logo" size={24} /></span>
           <span><strong>Readiness Atlas</strong><small>Snakebite referral planning</small></span>
         </a>
@@ -55,12 +75,13 @@ function App() {
           <nav aria-label="Planning workspace">
             {(Object.entries(tabs) as [Tab, string][]).map(([id, label]) =>
               <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
-                <Icon name={id} /><span>{label}</span>{tab === id && <i aria-hidden="true" />}
+                <Icon name={id === 'geography' ? 'compass' : id} /><span>{label}</span>{tab === id && <i aria-hidden="true" />}
               </button>)}
           </nav>
         </div>
         <div className="workspace-links">
           <a href="/community"><Icon name="villages" size={16} />Community</a>
+          <a href="/field"><Icon name="reports" size={16} />Field tools</a>
           <a href="/offline"><Icon name="offline" size={16} />Offline packages</a>
           <a href="/evidence"><Icon name="info" size={16} />Sources and limits</a>
         </div>
@@ -74,7 +95,17 @@ function App() {
             <span className="synthetic"><i /> Synthetic demonstration</span>
           </span>
         </header>
-        <Workspace key={`${dataset.snapshot.dataset_id}:${pack?.manifest.entries[0].sha256 ?? 'bundled'}`} dataset={dataset} index={index} setIndex={setIndex} tab={tab} setTab={setTab} installed={item} notify={offline.notify} />
+        {tab === 'geography' && <main id="main" className="content geographic-content" tabIndex={-1}>
+          <div className="geo-planner-heading"><div><div className="eyebrow">Proposed pilot area · Paschim Medinipur</div>
+            <h1>Geographic overview</h1></div>
+            <button className="button subtle" onClick={() => setTab('map')}><Icon name="layers" /> Open coverage model</button>
+          </div>
+          <Suspense fallback={<p role="status">Opening Ghatal geography…</p>}><Geography language="en" mode="planner" /></Suspense>
+          <footer className="workspace-foot"><Icon name="lock" size={15} /> Clinical distribution locked · Operational readiness data pending.</footer>
+        </main>}
+        <div hidden={tab === 'geography'}>
+        <Workspace key={`${dataset.snapshot.dataset_id}:${pack?.manifest.entries[0].sha256 ?? 'bundled'}`} dataset={dataset} index={index} setIndex={setIndex} tab={tab === 'geography' ? 'map' : tab} setTab={setTab} installed={item} notify={offline.notify} active={tab !== 'geography'} />
+        </div>
       </div>
     </div>
   </>;
@@ -83,24 +114,32 @@ function App() {
 function Stats({ report, facilities }: { report: Report | null; facilities: number }) {
   const result = report?.current;
   const stale = report ? Object.values(report.base.facility_effective_states).flatMap(fields => Object.values(fields)).filter(state => state === 'stale').length : 0;
-  return <div className="metrics" aria-label="Coverage indicators">
-    <div className="metric confirmed-metric"><span>Confirmed coverage</span>
-      <strong>{result ? percent.format(result.confirmed_population / result.total_population) : '—'}</strong>
-      <small>{result ? `${number.format(result.confirmed_population)} residents · ${result.counts_by_status.confirmed_within ?? 0} villages` : 'Calculating'}</small></div>
-    <div className="metric gap-metric"><span>Outside confirmed coverage</span>
-      <strong>{result ? number.format(result.population_without_confirmed_coverage) : '—'}</strong>
-      <small>{result ? `${result.total_villages - (result.counts_by_status.confirmed_within ?? 0)} villages without confirmed access` : 'Calculating'}</small></div>
-    <div className="metric uncertain-metric"><span>Uncertain within limit</span>
-      <strong>{result ? number.format(result.potential_population - result.confirmed_population) : '—'}</strong>
-      <small>{result ? `${result.counts_by_status.uncertain_within ?? 0} villages · ${result.counts_by_status.no_road_route ?? 0} with no road route` : 'Calculating'}</small></div>
-    <div className="metric"><span>Synthetic population</span>
-      <strong>{result ? number.format(result.total_population) : '—'}</strong>
-      <small>{result ? `${result.total_villages} villages · ${facilities} facilities · ${stale} stale records` : 'Calculating'}</small></div>
-  </div>;
+  const uncertainOnly = result ? result.potential_population - result.confirmed_population : 0;
+  return <>
+    <div className="metrics" aria-label="Coverage indicators">
+      <div className="metric confirmed-metric"><span>Confirmed coverage</span>
+        <strong>{result ? percent.format(result.confirmed_population / result.total_population) : '—'}</strong>
+        <small>{result ? `${number.format(result.confirmed_population)} residents · ${result.counts_by_status.confirmed_within ?? 0} villages` : 'Calculating'}</small></div>
+      <div className="metric gap-metric"><span>Outside confirmed coverage</span>
+        <strong>{result ? number.format(result.population_without_confirmed_coverage) : '—'}</strong>
+        <small>{result ? `${result.total_villages - (result.counts_by_status.confirmed_within ?? 0)} villages without confirmed access` : 'Calculating'}</small></div>
+      <div className="metric uncertain-metric"><span>Uncertain within limit</span>
+        <strong>{result ? number.format(uncertainOnly) : '—'}</strong>
+        <small>{result ? `${result.counts_by_status.uncertain_within ?? 0} villages · ${result.counts_by_status.no_road_route ?? 0} with no road route` : 'Calculating'}</small></div>
+      <div className="metric"><span>Synthetic population</span>
+        <strong>{result ? number.format(result.total_population) : '—'}</strong>
+        <small>{result ? `${result.total_villages} villages · ${facilities} facilities · ${stale} stale records` : 'Calculating'}</small></div>
+    </div>
+    {result && <p className="small coverage-summary">
+      In plain words: <strong>{number.format(result.confirmed_population)}</strong> of {number.format(result.total_population)} synthetic residents
+      have a modelled road route within {result.threshold_minutes} min to a facility with dated, confirmed {tierLabels[result.tier].toLowerCase()} readiness.
+      {uncertainOnly > 0 && ` Another ${number.format(uncertainOnly)} residents can reach a facility whose readiness is unknown, stale, or conflicting — not confirmed ready.`}
+    </p>}
+  </>;
 }
 
-function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify }: {
-  dataset: Dataset; index: number; setIndex: (index: number) => void; tab: Tab; setTab: (tab: Tab) => void; installed?: Installed; notify: () => Promise<void>;
+function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify, active }: {
+  dataset: Dataset; index: number; setIndex: (index: number) => void; tab: Tab; setTab: (tab: Tab) => void; installed?: Installed; notify: () => Promise<void>; active: boolean;
 }) {
   const { snapshot, version } = dataset;
   const [tier, setTier] = useState<Tier>('asv');
@@ -109,19 +148,28 @@ function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify }:
   const [scenario, setScenario] = useState<Scenario>(baseline);
   const [optimization, setOptimization] = useState<Extract<OptimizationResult, { status: 'optimal' }>>();
   const [upgrades, setUpgrades] = useState<readonly string[]>([]);
-  const [selection, setSelection] = useState<Selection>({ kind: 'village', id: snapshot.villages[0].id });
-  const [routeId, setRouteId] = useState<string>();
+  const [selections, setSelections] = useState<Partial<Record<SelectedTab, Selection>>>({});
+  const [preview, setPreview] = useState(false);
+  const area = tab === 'facilities' || tab === 'villages' || tab === 'scenarios' ? tab : 'map';
+  const selection: Selection = selections[area] ?? (area === 'facilities'
+    ? { kind: 'facility', id: snapshot.facilities[0]?.id ?? '' } : { kind: 'village', id: snapshot.villages[0].id });
+  const [routes, setRoutes] = useState<Partial<Record<SelectedTab, string>>>({});
+  const routeId = routes[area];
+  const setRouteId = (id: string | undefined) => setRoutes(current => ({ ...current, [area]: id }));
   const [view, setView] = useState<'map' | 'list'>('map');
   const [mapViewport, setMapViewport] = useState(initialView);
+  const [scenarioViewport, setScenarioViewport] = useState(initialView);
   const [showRoads, setShowRoads] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
-  const hypothetical = scenario.id !== 'baseline' || upgrades.length > 0;
+  const analysisScenario = tab === 'scenarios' || tab === 'optimize' || tab === 'reports' || (tab === 'map' && preview) ? scenario : baseline;
+  const analysisUpgrades = tab === 'reports' || (tab === 'map' && preview) ? upgrades : noUpgrades;
+  const hypothetical = analysisScenario.id !== 'baseline' || analysisUpgrades.length > 0;
   const job = useMemo<ReportJob>(() => ({
-    type: 'report', snapshot, tier, threshold: limit, scenario, selected: upgrades,
-  }), [snapshot, tier, limit, scenario, upgrades]);
-  const reply = usePlannerJob(job);
+    type: 'report', snapshot, tier, threshold: limit, scenario: analysisScenario, selected: analysisUpgrades,
+  }), [snapshot, tier, limit, analysisScenario, analysisUpgrades]);
+  const reply = usePlannerJob(active ? job : null);
   const report = reply?.type === 'report' ? reply.value : null;
-  const editedFacility = tab === 'facilities' && selection.kind === 'facility'
+  const editedFacility = tab === 'facilities' && selections.facilities && selection.kind === 'facility'
     ? snapshot.facilities.find(facility => facility.id === selection.id) : undefined;
   const activeRow = selection.kind === 'village' ? report?.current.rows.find(row => row.village_id === selection.id) : undefined;
   const route = activeRow?.routes.find(item => item.facility_id === routeId && item.eligibility !== 'ineligible')
@@ -138,27 +186,28 @@ function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify }:
     if (Number.isInteger(value) && value >= 1 && value <= 240) changeLimit(value);
   }
   function select(value: Selection) {
-    setSelection(value);
+    setSelections(current => ({ ...current, [area]: value }));
     setRouteId(undefined);
   }
   function selectScenario(value: Scenario) {
     setScenario(value);
+    setPreview(false);
     setUpgrades([]);
     setOptimization(undefined);
     setRouteId(undefined);
   }
 
-  return <main id="main" tabIndex={-1} className="content">
+  return <main id="planning-model" tabIndex={-1} className={`content planner-${tab}`}>
     <div className="page-title">
       <div><span className="eyebrow"><span className="signal-dot" /> {hypothetical ? 'Hypothetical planning' : 'Baseline analysis'}</span>
-        <h1>{tab === 'map' ? 'Referral readiness map' : tabs[tab]}</h1>
+        <h1>{tab === 'map' ? 'Referral readiness map' : tab === 'optimize' ? 'Optimization studio' : tabs[tab]}</h1>
         <p>Snapshot {snapshot.dataset_id} · v{version} <span>·</span> As of {date.format(new Date(snapshot.as_of))} (UTC) · {dataset.source}</p></div>
       <label className="dataset-field">Dataset<select aria-label="Dataset" value={index} onChange={event => setIndex(Number(event.target.value))}>
         {datasets.map(({ label }, i) => <option key={label} value={i}>{label}</option>)}
       </select></label>
     </div>
 
-    <div className="filter-bar">
+    {tab !== 'facilities' && <div className="filter-bar">
       <div className="tier-control"><span className="eyebrow">Capability layer</span>
         <div className="segmented" aria-label="Capability layer">
           {(Object.keys(tierLabels) as Tier[]).map(key => <button key={key} aria-pressed={tier === key} onClick={() => {
@@ -177,34 +226,35 @@ function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify }:
             onChange={event => setLimitInput(event.target.value)} required /><button type="submit" className="button subtle" aria-label="Apply custom threshold">Apply</button></div>
         </div>
       </form>
-    </div>
+    </div>}
     {hypothetical && <div className="scenario-banner" role="status">
-      <span><Icon name="scenarios" size={17} /> <strong>Hypothetical scenario</strong> · {scenarioLabel(scenario.id)}{upgrades.length > 0 && ` · upgrades ${upgrades.join(' + ')}`}</span>
+      <span><Icon name="scenarios" size={17} /> <strong>Hypothetical scenario</strong> · {scenarioLabel(analysisScenario.id)}{analysisUpgrades.length > 0 && ` · upgrades ${analysisUpgrades.join(' + ')}`}</span>
       <button className="text-button" onClick={() => selectScenario(baseline)}>Reset baseline <Icon name="reset" size={15} /></button>
     </div>}
-    <Stats report={report} facilities={snapshot.facilities.length} />
-    {tab === 'scenarios' && <ScenarioLab snapshot={snapshot} scenario={scenario} report={report} change={selectScenario} />}
+    {(tab === 'map' || tab === 'reports') && <Stats report={report} facilities={snapshot.facilities.length} />}
+    {tab === 'scenarios' && <ScenarioLab snapshot={snapshot} scenario={scenario} report={report} change={selectScenario}
+      preview={() => { setPreview(true); setTab('map'); }} />}
     {tab === 'optimize' && <OptimizationPanel key={`${tier}:${limit}:${scenario.id}`} snapshot={snapshot} tier={tier} threshold={limit} scenario={scenario}
-      apply={(next, selected, review) => { setScenario(next); setUpgrades(selected); setOptimization(review); setTab('map'); }} />}
+      apply={(next, selected, review) => { setScenario(next); setUpgrades(selected); setOptimization(review); setPreview(true); setTab('map'); }} />}
     {tab === 'reports' && report && <ReportPanel dataset={dataset} scenario={scenario} report={report} setLimit={changeLimit} optimization={optimization} exports />}
     {reply?.type === 'error' && <p role="alert" className="error loader">{reply.message}</p>}
     {!reply && <p role="status" className="loader">Calculating directed road access…</p>}
-    {report && <div className="map-layout">
+    {report && tab !== 'optimize' && tab !== 'reports' && <div className={`map-layout ${tab === 'scenarios' ? 'scenario-map-layout' : ''}`}>
       <section className="map-panel panel" aria-label={tab === 'facilities' ? 'Facility registry' : tab === 'villages' ? 'Village directory' : 'Planner map'}>
         <header className="map-heading">
-          <div><h2>{tab === 'facilities' ? 'Facility registry' : tab === 'villages' ? 'Village directory' : 'Road access & coverage'}</h2>
+          <div><h2>{tab === 'facilities' ? 'Facility registry' : tab === 'villages' ? 'Village directory' : tab === 'scenarios' ? 'Disruption footprint' : 'Road access & coverage'}</h2>
             <p>{tab === 'facilities' ? 'Published synthetic registry · browse dated capability records'
               : `${tierLabels[tier]} layer · ${limit}-minute planning limit`}</p></div>
-          {tab !== 'facilities' && tab !== 'villages' && <div className="segmented">
+          {tab === 'map' && <div className="segmented">
             <button aria-pressed={view === 'map'} onClick={() => setView('map')}>Map</button>
             <button aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
           </div>}
         </header>
-        {view === 'list' || tab === 'facilities' || tab === 'villages'
+        {(view === 'list' && tab !== 'scenarios') || tab === 'facilities' || tab === 'villages'
           ? <Directory key={tab} dataset={dataset} report={report} selection={selection} select={select} kind={tab === 'facilities' ? 'facility' : 'village'} />
           : <>
-            <RoadMap snapshot={snapshot} analysis={report.current} scenario={scenario} selected={selection} select={select} route={route}
-              statusFilter={statusFilter} showRoads={showRoads} view={mapViewport} setView={setMapViewport} />
+            <RoadMap snapshot={snapshot} analysis={report.current} scenario={analysisScenario} selected={selection} select={select} route={route}
+              statusFilter={statusFilter} showRoads={showRoads} view={tab === 'scenarios' ? scenarioViewport : mapViewport} setView={tab === 'scenarios' ? setScenarioViewport : setMapViewport} />
             <MapLegend />
             <div className="map-footer">
               <label className="checkbox"><input type="checkbox" checked={showRoads} onChange={event => setShowRoads(event.target.checked)} /> Show road network</label>
@@ -218,7 +268,7 @@ function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify }:
       <Inspector snapshot={snapshot} report={report} selection={selection} route={route} selectRoute={setRouteId} published={tab === 'facilities'} manageScenarios={() => setTab('scenarios')} />
     </div>}
     {editedFacility && <RegistryEditor key={editedFacility.id} facility={editedFacility} item={installed} notify={notify} />}
-    {tab === 'map' && report && <ReportPanel dataset={dataset} scenario={scenario} report={report} setLimit={changeLimit} />}
+    {tab === 'map' && report && <ReportPanel dataset={dataset} scenario={analysisScenario} report={report} setLimit={changeLimit} />}
     <footer className="workspace-foot"><Icon name="lock" size={15} /> Clinical distribution locked · Synthetic data and schematic roads for planning only.</footer>
   </main>;
 }

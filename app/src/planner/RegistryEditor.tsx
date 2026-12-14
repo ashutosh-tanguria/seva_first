@@ -10,29 +10,31 @@ interface Draft {
   field: Capability;
   record: Verification;
   reason: string;
+  note?: string;
   reviewed: boolean;
 }
 const sources = ['Local demo · inventory exercise', 'Local demo · capability review', 'Local demo · conflict review'];
 const reasons = ['Synthetic record correction', 'Synthetic equipment check', 'Synthetic verification conflict'];
 const states: RecordedState[] = ['available', 'unavailable', 'unknown', 'conflicting'];
 
-export function RegistryEditor({ facility, item, notify }: { facility: Facility; item?: Installed; notify: () => Promise<void> }) {
+export function RegistryEditor({ facility, item, notify, onClose }: { facility: Facility; item?: Installed; notify: () => Promise<void>; onClose?: () => void }) {
   const base = item?.active;
   if (!base || !item) return <section className="panel work-panel registry-editor" aria-label="Demo verification editor">
     <h2>Edit capability records</h2><p>Install a validated package for this dataset before editing its synthetic registry.</p>
     <a className="button subtle" href="/offline">Open offline packages</a>
   </section>;
-  return <DraftEditor base={base} item={item} facility={facility} notify={notify} />;
+  return <DraftEditor base={base} item={item} facility={facility} notify={notify} onClose={onClose} />;
 }
 
-function DraftEditor({ base, item, facility, notify }: {
-  base: ReadyPackage; item: Installed; facility: Facility; notify: () => Promise<void>;
+function DraftEditor({ base, item, facility, notify, onClose }: {
+  base: ReadyPackage; item: Installed; facility: Facility; notify: () => Promise<void>; onClose?: () => void;
 }) {
   const [field, setField] = useState<Capability>('antivenom');
   const [state, setState] = useState<RecordedState>('available');
   const [date, setDate] = useState(() => base.manifest.as_of.slice(0, 10));
   const [source, setSource] = useState(sources[0]);
   const [reason, setReason] = useState(reasons[0]);
+  const [note, setNote] = useState('');
   const [draft, setDraft] = useState<Draft>();
   const [feedback, setFeedback] = useState('');
   const [fault, setFault] = useState('');
@@ -63,10 +65,12 @@ function DraftEditor({ base, item, facility, notify }: {
     event.preventDefault();
     void operation(async () => {
       if (!date || date > actualDate) throw new Error('Select a valid observation date on or before today.');
+      const trimmedNote = note.trim().slice(0, 160);
       const next: Draft = { base: baseDigest, field, reason, reviewed: false,
+        ...(trimmedNote ? { note: trimmedNote } : {}),
         record: { state, source, verified_at: `${date}T00:00:00Z` } };
       const old = facility.capabilities[field];
-      if (old.state === next.record.state && old.source === next.record.source && old.verified_at === next.record.verified_at) {
+      if (old.state === next.record.state && old.source === next.record.source && old.verified_at === next.record.verified_at && !trimmedNote) {
         throw new Error('This draft matches the published capability record.');
       }
       await buildVersion(next);
@@ -117,11 +121,12 @@ function DraftEditor({ base, item, facility, notify }: {
         return { ...slot, local: { manifest: pack.manifest, content: pack.content, syncedAt: pack.syncedAt },
           localPrevious: slot.local, useLocal: true, audit: [...(slot.audit ?? []), {
             facility: facility.id, field: draft.field, before: previous, after: draft.record, revision: version,
-            reviewedAt: pack.syncedAt, reason: draft.reason,
+            reviewedAt: pack.syncedAt, reason: draft.reason, ...(draft.note ? { note: draft.note } : {}),
           }] };
       });
       setDraft(undefined);
-      setFeedback(`Local synthetic version v${version} published.`);
+      setNote('');
+      setFeedback(`Local synthetic version v${version} published (saved in this browser only).`);
       try {
         await changeValue<Draft>(draftKey, previous => JSON.stringify(previous) === JSON.stringify(draft) ? undefined : previous);
       } finally { await notify(); }
@@ -129,11 +134,14 @@ function DraftEditor({ base, item, facility, notify }: {
   }
 
   return <section className="panel work-panel registry-editor" aria-label="Demo verification editor">
-    <div className="work-heading"><div><h2>Demo verification editor</h2><p className="small">{facility.name} · Version {base.manifest.version} · Synthetic updates in this browser</p></div></div>
+    <div className="work-heading">
+      <div><h2>Demo verification editor</h2><p className="small">{facility.name} · Version {base.manifest.version} · Saved locally in this browser only (no remote sync)</p></div>
+      {onClose && <button type="button" className="button subtle" onClick={onClose}>Close editor</button>}
+    </div>
     {draft ? <div>
-      <p><strong>{capabilityLabels[draft.field]}</strong> · {draft.reason}</p>
+      <p><strong>{capabilityLabels[draft.field]}</strong> · {draft.reason} · <span className="sync-tag">Local draft (not published)</span></p>
       <p>Published: {stateLabels[facility.capabilities[draft.field].state]} · {facility.capabilities[draft.field].verified_at ?? 'Undated'}<br />
-        Draft: {stateLabels[draft.record.state]} · {draft.record.verified_at} · {draft.record.source}</p>
+        Draft: {stateLabels[draft.record.state]} · {draft.record.verified_at} · {draft.record.source}{draft.note ? ` · Note: ${draft.note}` : ''}</p>
       {conflict && <p role="alert" className="error">Draft conflict. The active package has changed. Review the current record, then discard and recreate this draft.</p>}
       <div className="export-actions">
         {!draft.reviewed && !conflict && <button disabled={saving} className="button primary" onClick={review}>Approve demo review</button>}
@@ -156,14 +164,16 @@ function DraftEditor({ base, item, facility, notify }: {
         {sources.map(option => <option key={option}>{option}</option>)}</select></label>
       <label>Review reason<select aria-label="Review reason" value={reason} onChange={event => setReason(event.target.value)}>
         {reasons.map(option => <option key={option}>{option}</option>)}</select></label>
+      <label>Field observation note (optional, no patient details)<input aria-label="Field observation note" type="text" maxLength={160} placeholder="e.g. Demo stock check" value={note} onChange={event => setNote(event.target.value)} /></label>
       <button className="button primary" disabled={!loaded || saving} type="submit">Validate and save draft</button>
     </form>}
     {feedback && <p role="status">{feedback}</p>}
     {fault && <p role="alert" className="error">{fault}</p>}
-    <details><summary>Publication history</summary>
+    <details><summary>Publication history ({item.audit.filter(change => change.facility === facility.id).length})</summary>
       {item.audit.filter(change => change.facility === facility.id).reverse().map(change => <p key={change.revision} className="small">
         v{change.revision} · {change.field} · {change.reason} · {change.reviewedAt}<br />
         {stateLabels[(change.before as Verification).state]} → {stateLabels[(change.after as Verification).state]} · recorded {(change.after as Verification).verified_at}
+        {change.note ? ` · Note: ${change.note}` : ''}
       </p>)}
       {!item.audit.some(change => change.facility === facility.id) && <p className="small">No local updates for this facility.</p>}
     </details>

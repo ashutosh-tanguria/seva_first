@@ -25,6 +25,7 @@ export function useConnection(onRecovery: () => void) {
   recovery.current = onRecovery;
 
   useEffect(() => {
+    if (window.AtlasAndroid) { setStatus('not_supported'); return; }
     let timer: ReturnType<typeof setTimeout>;
     let failures = 0;
     let previouslyFailed = false;

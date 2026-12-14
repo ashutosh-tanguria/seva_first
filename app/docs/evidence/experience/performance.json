@@ -1,0 +1,98 @@
+{
+  "browser": "156.0.8078.4",
+  "node": "v22.22.1",
+  "cpu": "11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz",
+  "logicalCpus": 4,
+  "totalMemoryGiB": 7,
+  "method": "Five local Playwright action-to-visible samples; includes driver and assertion overhead. First run per context starts cold.",
+  "results": {
+    "planner navigation and initial map": {
+      "samples_ms": [
+        142,
+        148,
+        160,
+        161,
+        307
+      ],
+      "p50_ms": 160,
+      "p95_ms": 307
+    },
+    "village selection and directed route draw": {
+      "samples_ms": [
+        87,
+        100,
+        100,
+        117,
+        382
+      ],
+      "p50_ms": 100,
+      "p95_ms": 382
+    },
+    "coverage worker threshold recalculation": {
+      "samples_ms": [
+        110,
+        127,
+        127,
+        128,
+        133
+      ],
+      "p50_ms": 127,
+      "p95_ms": 133
+    },
+    "stockout simulation and comparison": {
+      "samples_ms": [
+        66,
+        67,
+        68,
+        69,
+        74
+      ],
+      "p50_ms": 68,
+      "p95_ms": 74
+    },
+    "exact five-village optimization": {
+      "samples_ms": [
+        84,
+        96,
+        101,
+        102,
+        107
+      ],
+      "p50_ms": 101,
+      "p95_ms": 107
+    },
+    "Atlas manifest/download/hash/semantic validation and save": {
+      "samples_ms": [
+        107,
+        121,
+        122,
+        139,
+        142
+      ],
+      "p50_ms": 122,
+      "p95_ms": 142
+    },
+    "field mobile navigation and directory": {
+      "samples_ms": [
+        100,
+        105,
+        108,
+        118,
+        118
+      ],
+      "p50_ms": 108,
+      "p95_ms": 118
+    },
+    "Ghatal map and local search on a mobile viewport": {
+      "samples_ms": [
+        147,
+        176,
+        186,
+        188,
+        218
+      ],
+      "p50_ms": 186,
+      "p95_ms": 218
+    }
+  }
+}

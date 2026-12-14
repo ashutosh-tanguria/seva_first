@@ -1,5 +1,7 @@
 # Verified demonstration evidence
 
+[Current 0.2.0 captures and checks](experience/README.md) are available. The entries below record the earlier 0.1 release.
+
 Captured from the local production application. Facility and village data are synthetic. Clinical distribution is locked.
 
 | Evidence | Result |

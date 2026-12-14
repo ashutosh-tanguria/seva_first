@@ -69,6 +69,8 @@ test('recomputes stockouts and bridge failures while keeping published records u
   await page.getByRole('button', { name: 'Add disruption' }).click();
   await expect(page.getByText('A facility closed', { exact: true })).toBeVisible();
   await expect(inspector.getByText('No reachable confirmed facility for this layer.')).toBeVisible();
+  await page.getByRole('button', { name: 'Remove A facility closed' }).click();
+  await expect(page.getByText('A facility closed', { exact: true })).toBeHidden();
 });
 
 test('runs nominal and robust optimization and exports a labelled planning report', async ({ page }) => {
@@ -113,7 +115,7 @@ test('390 px planner has no horizontal overflow and supports keyboard list selec
 });
 
 test('E10/E27 prints the staged report and exports the published and scenario facility states', async ({ page }) => {
-  await page.goto('/planner');
+  await page.goto('/planner#coverage');
   await page.getByLabel('Dataset', { exact: true }).selectOption('2');
   await page.getByRole('button', { name: 'Scenario lab' }).click();
   await page.getByLabel('Scenario preset').selectOption('f1-stockout');

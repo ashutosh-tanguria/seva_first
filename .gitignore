@@ -11,3 +11,8 @@ __pycache__/
 /.codex/
 
 /app/src/domain/shapes.generated.mjs
+
+/android/.gradle/
+/android/local.properties
+/android/**/build/
+/release/
