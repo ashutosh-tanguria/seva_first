@@ -7,7 +7,7 @@ Production browser captures and generated bilingual cards from the local build. 
 | Geographic workspace | [1440 × 900](ghatal-planner-1440.png), [directed road distance](ghatal-road-distance.png) |
 | Planner engine | [Synthetic coverage](planner-desktop.png), [mobile planner](planner-mobile.png), [15/35-minute route](hero-route.png), [65-minute route](advanced-route.png), [facility capability inspector](facility-inspector.png) |
 | Scenario and optimization | [Stockout at 1280 × 720](scenario-1280.png), [shared bridge closure](shared-bridge.png), [15,000-person optimal plan](optimization-1280.png) |
-| Community and Field | [390 × 844 home](community-390.png), [tablet](community-tablet.png), [mapped facility and published contact](facility-390.png), [Bengali 360 × 800](community-bengali-360.png), [320 × 690 large text](bengali-large-text-320.png) |
+| Community and Field | [390 × 844 home](community-390.png), [Hindi 430 × 932](community-hindi-430.png), [Field verification 430 × 932](field-verification-430.png), [tablet](community-tablet.png), [mapped facility and published contact](facility-390.png), [Bengali 360 × 800](community-bengali-360.png), [320 × 690 large text](bengali-large-text-320.png) |
 | Offline and recovery | [Bengali offline map](map-bengali-offline-360.png), [offline help](help-offline-360.png), [local backend reachable](network-reachable.png), [server stopped](network-outage.png), [v2 recovery](network-recovered-v2.png) |
 | Printed cards | [Offline Chromium print preview](print-preview.png), [Compact bilingual A5](village-card-quick-a5.pdf), [full A4 directory](village-card-a4.pdf), [full A5 directory](village-card-a5.pdf) |
 

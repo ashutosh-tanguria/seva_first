@@ -88,3 +88,37 @@ test('E12 verifies and publishes a local capability revision, leaving unapproved
   await expect(page.getByText('atlas-45 · v1 · Publisher snapshot')).toBeVisible();
   await expect(f1.locator('dl div').filter({ hasText: 'Antivenom' })).toContainText('Recorded available');
 });
+
+test('supports Hindi community mode, readiness status guide, and inline field observation draft', async ({ page }, testInfo) => {
+  const evidence = process.env.ATLAS_EVIDENCE === '1' ? 'docs/evidence/experience' : testInfo.outputPath();
+  await page.setViewportSize({ width: 430, height: 932 });
+  await installAtlas(page);
+  await page.goto('/community');
+  await expect(page.getByRole('region', { name: 'What readiness status means' })).toBeVisible();
+  await page.getByRole('button', { name: 'हिन्दी' }).click();
+  await expect(page.getByRole('heading', { name: 'स्थानीय स्वास्थ्य जानकारी' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'तैयारी स्थिति का क्या अर्थ है' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(430);
+  if (process.env.ATLAS_EVIDENCE === '1') {
+    await mkdir(evidence, { recursive: true });
+    await page.screenshot({ path: `${evidence}/community-hindi-430.png` });
+  }
+
+  await page.getByRole('button', { name: 'English' }).click();
+  await page.goto('/field');
+  await expect(page.getByText(/Read-only publisher snapshot/)).toBeVisible();
+  await page.locator('[data-facility=F1] summary').click();
+  await page.locator('[data-facility=F1]').getByRole('button', { name: /Record field verification/ }).click();
+  const editor = page.getByRole('region', { name: 'Demo verification editor' });
+  await editor.getByLabel('Recorded status').selectOption('unavailable');
+  await editor.getByLabel('Field observation note').fill('Demo cold-chain check');
+  await editor.getByRole('button', { name: 'Validate and save draft' }).click();
+  await expect(editor.getByText(/Demo cold-chain check/)).toBeVisible();
+  await editor.getByRole('button', { name: 'Approve demo review' }).click();
+  await editor.getByRole('button', { name: 'Publish local snapshot' }).click();
+  await expect(page.getByText(/Local revision active in this browser only/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Export local field log/ })).toBeVisible();
+  if (process.env.ATLAS_EVIDENCE === '1') {
+    await page.screenshot({ path: `${evidence}/field-verification-430.png` });
+  }
+});

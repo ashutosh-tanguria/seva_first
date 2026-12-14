@@ -19,12 +19,14 @@ describe('Ghatal regional geography package', () => {
     }
   });
 
-  test('searches English punctuation variants and Bengali place names', async () => {
+  test('searches English punctuation variants and Bengali/Hindi place names', async () => {
     const region = await verifyRegion(await read());
     expect(searchPlaces(region.places, 'sub-divisional')).toHaveLength(1);
     const [ghatal] = searchPlaces(region.places, 'ঘাটাল');
     expect(ghatal.kind).toBe('settlement');
     expect(placeName(ghatal, 'bn')).toBe('ঘাটাল');
+    expect(placeName(ghatal, 'hi')).toBe('घाटाल');
+    expect(searchPlaces(region.places, 'घाटाल')[0].id).toBe(ghatal.id);
     expect(searchPlaces(region.places, 'no match')).toEqual([]);
   });
 

@@ -44,14 +44,17 @@ export async function fetchRegion() {
   return { bytes, data: await verifyRegion(bytes) };
 }
 
-const localNames: Record<string, string> = { Ghatal: 'ঘাটাল', Daspur: 'দাসপুর' };
-export function placeName(place: Place, language: 'en' | 'bn') {
-  return language === 'bn' ? place.bn || localNames[place.name] || place.name : place.name;
+const localNamesBn: Record<string, string> = { Ghatal: 'ঘাটাল', Daspur: 'দাসপুর' };
+const localNamesHi: Record<string, string> = { Ghatal: 'घाटाल', Daspur: 'दासपुर' };
+export function placeName(place: Place, language: 'en' | 'bn' | 'hi') {
+  if (language === 'bn') return place.bn || localNamesBn[place.name] || place.name;
+  if (language === 'hi') return localNamesHi[place.name] || place.name;
+  return place.name;
 }
 
 const normalized = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
 export function searchPlaces(places: readonly Place[], query: string) {
   const term = normalized(query);
-  return places.filter(place => !term || [place.name, placeName(place, 'bn'), ...place.aliases]
+  return places.filter(place => !term || [place.name, placeName(place, 'bn'), placeName(place, 'hi'), ...place.aliases]
     .some(name => normalized(name).includes(term)));
 }

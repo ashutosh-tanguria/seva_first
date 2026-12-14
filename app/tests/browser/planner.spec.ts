@@ -69,6 +69,8 @@ test('recomputes stockouts and bridge failures while keeping published records u
   await page.getByRole('button', { name: 'Add disruption' }).click();
   await expect(page.getByText('A facility closed', { exact: true })).toBeVisible();
   await expect(inspector.getByText('No reachable confirmed facility for this layer.')).toBeVisible();
+  await page.getByRole('button', { name: 'Remove A facility closed' }).click();
+  await expect(page.getByText('A facility closed', { exact: true })).toBeHidden();
 });
 
 test('runs nominal and robust optimization and exports a labelled planning report', async ({ page }) => {

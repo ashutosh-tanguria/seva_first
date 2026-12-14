@@ -1,6 +1,7 @@
 @font-face { font-family: 'Noto Sans Bengali'; src: url('/fonts/NotoSansBengali-Regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
 @font-face { font-family: 'Noto Sans Bengali'; src: url('/fonts/NotoSansBengali-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
 :lang(bn) { font-family: 'Noto Sans Bengali', 'DM Sans Variable', sans-serif; }
+:lang(hi) { font-family: system-ui, 'Noto Sans Devanagari', 'DM Sans Variable', sans-serif; }
 .community-top .segmented { background: #24433b; border-color: #577167; }
 .community-top .segmented button:not([aria-pressed=true]) { color: #fffefa; }
 .community-top .language-choice button { min-height: 40px; }
@@ -173,3 +174,31 @@
   .community-preview-link > span { padding:6px 8px; font-size:.87rem; bottom:17px; }
 }
 .directory-entry :is(dt, dd, summary span), .emergency-cta { min-width:0; overflow-wrap:anywhere; }
+
+/* Simple mode readiness guide, speech aid, and field verification polish */
+.speech-aid { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; }
+.speech-btn { min-height:44px; padding:6px 12px; background:#fff; border:1px solid #c6dad0; color:#134d46; }
+.speech-btn[aria-pressed=true] { background:#115e54; color:#fff; border-color:#115e54; }
+.community-readiness-guide { margin-top:14px; padding:15px 17px; border-radius:14px; border:1px solid #d5e4dd; background:#fff; }
+.community-readiness-guide h2 { font-size:1.1rem; margin:0 0 4px; }
+.readiness-legend-list { list-style:none; padding:0; margin:10px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; }
+.readiness-legend-list li { padding:8px 10px; border-radius:8px; border-left:4px solid #758c85; background:#f6faf8; font-size:.9em; }
+.readiness-legend-list li strong { display:block; font-size:.95em; }
+.readiness-legend-list li span { display:block; color:#48605a; font-size:.88em; margin-top:2px; }
+.readiness-legend-list li.state-available { border-left-color:#127560; background:#edf7f3; }
+.readiness-legend-list li.state-unavailable { border-left-color:#a74c42; background:#fbf1ef; }
+.readiness-legend-list li.state-unknown { border-left-color:#60777c; background:#f2f5f6; }
+.readiness-legend-list li.state-stale { border-left-color:#b37a24; background:#fcf5e8; }
+.field-sync-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; margin-bottom:10px; border-radius:9px; background:#eef5f2; border:1px solid #cde0d8; font-size:.86em; color:#274741; }
+.field-sync-bar.local-active { background:#fcf4e3; border-color:#e2c68f; color:#5a3f10; }
+.field-entry-actions { margin:8px 0 6px; }
+.field-entry-actions .button { min-height:44px; }
+.sync-tag { display:inline-block; padding:2px 7px; border-radius:5px; background:#f5ead2; color:#63440c; font-size:.82em; font-weight:700; }
+@media (max-width:700px) {
+  .readiness-legend-list { grid-template-columns:1fr; }
+  .community-appbar .language-choice button { min-height:44px; padding-inline:7px; font-size:.82rem; }
+}
+@media (max-width:370px) {
+  .community-action small { font-size:.79em; }
+  .community-appbar .language-choice button { padding-inline:5px; font-size:.78rem; }
+}

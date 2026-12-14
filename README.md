@@ -1,6 +1,6 @@
 # Readiness Atlas
 
-An offline-first local demonstration of the Snakebite Referral Readiness Map. Explore the genuine Ghatal area map, use English or Bengali community and field tools, and evaluate synthetic referral coverage, disruptions and upgrades. Clinical distribution is locked.
+An offline-first local demonstration of the Snakebite Referral Readiness Map. Explore the genuine Ghatal area map, use English, Bengali, or Hindi community and field tools, and evaluate synthetic referral coverage, disruptions and upgrades. Clinical distribution is locked.
 
 ## Run locally
 

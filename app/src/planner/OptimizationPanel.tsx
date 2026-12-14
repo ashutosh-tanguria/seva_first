@@ -76,6 +76,7 @@ export function OptimizationPanel({ snapshot, tier, threshold, scenario, apply }
             {' '}{number.format(row.priorityPopulation)} priority residents covered · Remaining villages {row.uncovered.join(', ') || 'none'} ·
             {' '}New catchment overlaps {row.overlapping.join(', ') || 'none'}</p>)}
         </div>}
+        <p className="small">Selected via exact enumeration (deterministic tie-break: higher coverage, lower cost, fewer upgrades, alphabetical ID). Assumes fixed illustrative cost units and synthetic road times; does not decide real-world procurement.</p>
         <button className="button subtle" onClick={() => apply(scenario, result.selected_candidates, result)}>Show upgrades on map <Icon name="arrow" size={15} /></button>
       </div>}
     </> : <p>No upgrade candidates in this dataset. Select Optimization / 5 villages to compare candidate overlaps.</p>}

@@ -8,91 +8,91 @@
   "results": {
     "planner navigation and initial map": {
       "samples_ms": [
-        178,
-        192,
-        268,
-        397,
-        421
+        142,
+        148,
+        160,
+        161,
+        307
       ],
-      "p50_ms": 268,
-      "p95_ms": 421
+      "p50_ms": 160,
+      "p95_ms": 307
     },
     "village selection and directed route draw": {
       "samples_ms": [
-        92,
-        123,
-        144,
-        162,
-        231
+        87,
+        100,
+        100,
+        117,
+        382
       ],
-      "p50_ms": 144,
-      "p95_ms": 231
+      "p50_ms": 100,
+      "p95_ms": 382
     },
     "coverage worker threshold recalculation": {
       "samples_ms": [
-        122,
-        132,
-        153,
-        262,
-        304
+        110,
+        127,
+        127,
+        128,
+        133
       ],
-      "p50_ms": 153,
-      "p95_ms": 304
+      "p50_ms": 127,
+      "p95_ms": 133
     },
     "stockout simulation and comparison": {
       "samples_ms": [
-        94,
-        97,
-        104,
-        160,
-        197
+        66,
+        67,
+        68,
+        69,
+        74
       ],
-      "p50_ms": 104,
-      "p95_ms": 197
+      "p50_ms": 68,
+      "p95_ms": 74
     },
     "exact five-village optimization": {
       "samples_ms": [
-        92,
+        84,
+        96,
+        101,
         102,
-        126,
-        135,
-        165
+        107
       ],
-      "p50_ms": 126,
-      "p95_ms": 165
+      "p50_ms": 101,
+      "p95_ms": 107
     },
     "Atlas manifest/download/hash/semantic validation and save": {
       "samples_ms": [
-        140,
-        166,
-        238,
-        246,
-        254
+        107,
+        121,
+        122,
+        139,
+        142
       ],
-      "p50_ms": 238,
-      "p95_ms": 254
+      "p50_ms": 122,
+      "p95_ms": 142
     },
     "field mobile navigation and directory": {
       "samples_ms": [
-        138,
-        152,
-        215,
-        234,
-        287
+        100,
+        105,
+        108,
+        118,
+        118
       ],
-      "p50_ms": 215,
-      "p95_ms": 287
+      "p50_ms": 108,
+      "p95_ms": 118
     },
     "Ghatal map and local search on a mobile viewport": {
       "samples_ms": [
-        226,
-        306,
-        403,
-        463,
-        503
+        147,
+        176,
+        186,
+        188,
+        218
       ],
-      "p50_ms": 403,
-      "p95_ms": 503
+      "p50_ms": 186,
+      "p95_ms": 218
     }
   }
 }

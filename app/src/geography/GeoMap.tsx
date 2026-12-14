@@ -71,7 +71,8 @@ export function GeoMap({ region, language, selected, location, route, showFacili
       }
       for (const group of hospitals.values()) {
         if (group.length === 1) { marker(group[0]); continue; }
-        const title = language === 'bn' ? `${group.length} স্বাস্থ্যকেন্দ্র` : `${group.length} mapped facilities`;
+        const title = language === 'bn' ? `${group.length} স্বাস্থ্যকেন্দ্র`
+          : language === 'hi' ? `${group.length} स्वास्थ्य केंद्र` : `${group.length} mapped facilities`;
         L.marker(group[0].point, { title, alt: title, icon: L.divIcon({
           className: 'geo-marker geo-cluster', html: String(group.length), iconSize: [40, 40],
         }) }).on('click', () => instance.setView(group[0].point, 15, { animate: false })).addTo(markers);
@@ -130,11 +131,11 @@ export function GeoMap({ region, language, selected, location, route, showFacili
   }, [route, compact]);
 
   return <div className={`geo-map ${compact ? 'geo-compact' : ''}`}>
-    <div className="geo-canvas" ref={container} role="region" aria-label={language === 'bn' ? 'ঘাটালের মানচিত্র' : 'Interactive Ghatal map'} aria-roledescription="map" />
+    <div className="geo-canvas" ref={container} role="region" aria-label={language === 'bn' ? 'ঘাটালের মানচিত্র' : language === 'hi' ? 'घाटाल का मानचित्र' : 'Interactive Ghatal map'} aria-roledescription="map" />
     <div className="geo-tools">
-      <button type="button" aria-label={language === 'bn' ? 'বড় করুন' : 'Zoom in'} onClick={() => map.current?.zoomIn()}>+</button>
-      <button type="button" aria-label={language === 'bn' ? 'ছোট করুন' : 'Zoom out'} onClick={() => map.current?.zoomOut()}>−</button>
-      <button type="button" aria-label={language === 'bn' ? 'পুরো এলাকা' : 'Fit region'} onClick={() => fit.current()}>
+      <button type="button" aria-label={language === 'bn' ? 'বড় করুন' : language === 'hi' ? 'ज़ूम इन' : 'Zoom in'} onClick={() => map.current?.zoomIn()}>+</button>
+      <button type="button" aria-label={language === 'bn' ? 'ছোট করুন' : language === 'hi' ? 'ज़ूम आउट' : 'Zoom out'} onClick={() => map.current?.zoomOut()}>−</button>
+      <button type="button" aria-label={language === 'bn' ? 'পুরো এলাকা' : language === 'hi' ? 'पूरा क्षेत्र दिखाएँ' : 'Fit region'} onClick={() => fit.current()}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" /></svg>
       </button>
     </div>

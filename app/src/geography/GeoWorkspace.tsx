@@ -108,6 +108,8 @@ export function GeoWorkspace({ language, mode, area, onArea, focusId, onMap }: {
           <input id="geo-search" type="search" value={query} placeholder={t('placeholder')} autoComplete="off"
             onFocus={() => setSearching(true)} onChange={event => { search(event.target.value); setSearching(true); }}
             onKeyDown={event => { if (event.key === 'Escape') setSearching(false); }} />
+          {query && <button type="button" className="geo-clear-search" aria-label={language === 'bn' ? 'খোঁজ মুছুন' : language === 'hi' ? 'खोज साफ़ करें' : 'Clear search'}
+            onClick={() => { search(''); setSearching(false); }}><Icon name="close" size={16} /></button>}
           {!facilities && searching && <div className="geo-results" aria-label={t('places')}>
             {matches.length ? matches.map(p => <button type="button" key={p.id} onClick={() => pick(p)}>
               <Icon name={p.kind === 'settlement' ? 'villages' : 'facilities'} /><span>{placeName(p, language)}<small>{t(p.kind)}</small></span>
@@ -133,12 +135,20 @@ export function GeoWorkspace({ language, mode, area, onArea, focusId, onMap }: {
         {facilityMatches.length === 0 && !possibleAreas.length && <p className="geo-message" role="status">{t('noResults')}</p>}
         <div className="geo-facility-list">{(possibleAreas.length && query ? sorted.filter(p => p.kind !== 'settlement') : facilityMatches).map(p =>
           <button type="button" key={p.id} onClick={() => pick(p)} aria-pressed={selected?.id === p.id && !hideDetails}>
-            <span className="geo-facility-icon"><Icon name="facilities" size={23} /></span><span><strong>{placeName(p, language)}</strong><small>{t(p.kind)}</small></span><Icon name="arrow" />
+            <span className="geo-facility-icon"><Icon name="facilities" size={23} /></span>
+            <span><strong>{placeName(p, language)}</strong><small>{t(p.kind)} · {t('unverifiedTag')}</small></span>
+            <Icon name="arrow" />
           </button>)}</div>
       </> : planner ? <PlannerMap key={region.version} region={region} language={language} selected={selected} location={location}
         showFacilities={showFacilities} showBridges={showBridges} select={pick} /> :
-        <GeoMap region={region} language={language} selected={mapFocus} location={location} showFacilities={showFacilities}
-          showBridges={showBridges} select={pick} compact />}
+        <><GeoMap region={region} language={language} selected={mapFocus} location={location} showFacilities={showFacilities}
+          showBridges={showBridges} select={pick} compact />
+        <div className="geo-legend" aria-label={t('map')}>
+          <span><i className="geo-leg-care">+</i> {t('legendFacility')}</span>
+          <span><i className="geo-leg-area" /> {t('legendArea')}</span>
+          <span><i className="geo-leg-road" /> {t('legendRoad')}</span>
+          <span><i className="geo-leg-river" /> {t('legendRiver')}</span>
+        </div></>}
       {selected && !hideDetails && <section className="geo-detail" aria-label={placeName(selected, language)}>
         <button className="geo-close" type="button" aria-label={t('close')} onClick={() => {
           setHideDetails(true);
@@ -217,6 +227,12 @@ function PlannerMap({ region, language, selected, location, showFacilities, show
   return <>
     <GeoMap region={region} language={language} selected={selected} location={location} route={result?.status === 'ok' ? result.points : undefined}
       showFacilities={showFacilities} showBridges={showBridges} select={select} />
+    <div className="geo-legend" aria-label={geoText(language, 'map')}>
+      <span><i className="geo-leg-care">+</i> {geoText(language, 'legendFacility')}</span>
+      <span><i className="geo-leg-area" /> {geoText(language, 'legendArea')}</span>
+      <span><i className="geo-leg-road" /> {geoText(language, 'legendRoad')}</span>
+      <span><i className="geo-leg-river" /> {geoText(language, 'legendRiver')}</span>
+    </div>
     <details className="geo-route">
       <summary>Inspect mapped road connectivity</summary>
       <form onSubmit={calculate}>

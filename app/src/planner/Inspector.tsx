@@ -85,7 +85,10 @@ export function Inspector({ snapshot, report, selection, route, selectRoute, man
             <span>{facilityName(item.facility_id)}</span><b>{minutes(item.seconds)}</b>
           </button>)}
         </details>}
-        {route && <p className="small route-count">{route.edge_ids.length} directed road {route.edge_ids.length === 1 ? 'segment' : 'segments'} · planning estimate</p>}
+        {route && <details className="route-details">
+          <summary className="small route-count">{route.edge_ids.length} directed road {route.edge_ids.length === 1 ? 'segment' : 'segments'} · planning estimate ({minutes(route.seconds)})</summary>
+          <p className="small route-path">Path nodes: {route.node_ids.join(' → ')}<br />Segments: {route.edge_ids.join(', ')}</p>
+        </details>}
       </div>
       <div className="inspector-section tier-summary">
         <h3>Capability access</h3>
@@ -100,6 +103,6 @@ export function Inspector({ snapshot, report, selection, route, selectRoute, man
         })}
       </div>
     </div>
-    <p className="inspector-foot"><Icon name="info" size={15} /> Dated readiness records and modelled travel times are for planning only.</p>
+    <p className="inspector-foot"><Icon name="info" size={15} /> Dated readiness records and modelled travel times are analytical planning estimates, not safe waiting limits or patient navigation.</p>
   </aside>;
 }

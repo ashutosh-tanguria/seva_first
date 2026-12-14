@@ -81,6 +81,7 @@ function App() {
         </div>
         <div className="workspace-links">
           <a href="/community"><Icon name="villages" size={16} />Community</a>
+          <a href="/field"><Icon name="reports" size={16} />Field tools</a>
           <a href="/offline"><Icon name="offline" size={16} />Offline packages</a>
           <a href="/evidence"><Icon name="info" size={16} />Sources and limits</a>
         </div>
@@ -113,20 +114,28 @@ function App() {
 function Stats({ report, facilities }: { report: Report | null; facilities: number }) {
   const result = report?.current;
   const stale = report ? Object.values(report.base.facility_effective_states).flatMap(fields => Object.values(fields)).filter(state => state === 'stale').length : 0;
-  return <div className="metrics" aria-label="Coverage indicators">
-    <div className="metric confirmed-metric"><span>Confirmed coverage</span>
-      <strong>{result ? percent.format(result.confirmed_population / result.total_population) : '—'}</strong>
-      <small>{result ? `${number.format(result.confirmed_population)} residents · ${result.counts_by_status.confirmed_within ?? 0} villages` : 'Calculating'}</small></div>
-    <div className="metric gap-metric"><span>Outside confirmed coverage</span>
-      <strong>{result ? number.format(result.population_without_confirmed_coverage) : '—'}</strong>
-      <small>{result ? `${result.total_villages - (result.counts_by_status.confirmed_within ?? 0)} villages without confirmed access` : 'Calculating'}</small></div>
-    <div className="metric uncertain-metric"><span>Uncertain within limit</span>
-      <strong>{result ? number.format(result.potential_population - result.confirmed_population) : '—'}</strong>
-      <small>{result ? `${result.counts_by_status.uncertain_within ?? 0} villages · ${result.counts_by_status.no_road_route ?? 0} with no road route` : 'Calculating'}</small></div>
-    <div className="metric"><span>Synthetic population</span>
-      <strong>{result ? number.format(result.total_population) : '—'}</strong>
-      <small>{result ? `${result.total_villages} villages · ${facilities} facilities · ${stale} stale records` : 'Calculating'}</small></div>
-  </div>;
+  const uncertainOnly = result ? result.potential_population - result.confirmed_population : 0;
+  return <>
+    <div className="metrics" aria-label="Coverage indicators">
+      <div className="metric confirmed-metric"><span>Confirmed coverage</span>
+        <strong>{result ? percent.format(result.confirmed_population / result.total_population) : '—'}</strong>
+        <small>{result ? `${number.format(result.confirmed_population)} residents · ${result.counts_by_status.confirmed_within ?? 0} villages` : 'Calculating'}</small></div>
+      <div className="metric gap-metric"><span>Outside confirmed coverage</span>
+        <strong>{result ? number.format(result.population_without_confirmed_coverage) : '—'}</strong>
+        <small>{result ? `${result.total_villages - (result.counts_by_status.confirmed_within ?? 0)} villages without confirmed access` : 'Calculating'}</small></div>
+      <div className="metric uncertain-metric"><span>Uncertain within limit</span>
+        <strong>{result ? number.format(uncertainOnly) : '—'}</strong>
+        <small>{result ? `${result.counts_by_status.uncertain_within ?? 0} villages · ${result.counts_by_status.no_road_route ?? 0} with no road route` : 'Calculating'}</small></div>
+      <div className="metric"><span>Synthetic population</span>
+        <strong>{result ? number.format(result.total_population) : '—'}</strong>
+        <small>{result ? `${result.total_villages} villages · ${facilities} facilities · ${stale} stale records` : 'Calculating'}</small></div>
+    </div>
+    {result && <p className="small coverage-summary">
+      In plain words: <strong>{number.format(result.confirmed_population)}</strong> of {number.format(result.total_population)} synthetic residents
+      have a modelled road route within {result.threshold_minutes} min to a facility with dated, confirmed {tierLabels[result.tier].toLowerCase()} readiness.
+      {uncertainOnly > 0 && ` Another ${number.format(uncertainOnly)} residents can reach a facility whose readiness is unknown, stale, or conflicting — not confirmed ready.`}
+    </p>}
+  </>;
 }
 
 function Workspace({ dataset, index, setIndex, tab, setTab, installed, notify, active }: {

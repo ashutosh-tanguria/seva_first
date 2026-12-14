@@ -39,12 +39,36 @@ export function ScenarioLab({ snapshot, scenario, report, change, preview }: {
     if (kind === 'slowdown') change({ ...custom, speed_factors: { ...scenario.speed_factors, [active]: factor } });
   }
   const changed = scenario.id !== 'baseline';
-  const provisions = [
-    ...(scenario.closed_facilities ?? []).map(id => `${id} facility closed`),
-    ...(scenario.closed_edges ?? []).map(id => `${id} directed segment closed`),
-    ...(scenario.closed_risk_groups ?? []).map(id => `${scenarioLabel(id)} closed`),
-    ...Object.entries(scenario.failed_capabilities ?? {}).flatMap(([id, list]) => list.map(key => `${id} · ${capabilityLabels[key]} failure`)),
-    ...Object.entries(scenario.speed_factors ?? {}).map(([id, value]) => `${scenarioLabel(id)} · ${value}% of baseline travel time`),
+  const provisions: { key: string; label: string; remove: () => void }[] = [
+    ...(scenario.closed_facilities ?? []).map(id => ({
+      key: `fac:${id}`, label: `${id} facility closed`,
+      remove: () => change({ ...scenario, id: 'custom', closed_facilities: (scenario.closed_facilities ?? []).filter(x => x !== id) }),
+    })),
+    ...(scenario.closed_edges ?? []).map(id => ({
+      key: `edge:${id}`, label: `${id} directed segment closed`,
+      remove: () => change({ ...scenario, id: 'custom', closed_edges: (scenario.closed_edges ?? []).filter(x => x !== id) }),
+    })),
+    ...(scenario.closed_risk_groups ?? []).map(id => ({
+      key: `grp:${id}`, label: `${scenarioLabel(id)} closed`,
+      remove: () => change({ ...scenario, id: 'custom', closed_risk_groups: (scenario.closed_risk_groups ?? []).filter(x => x !== id) }),
+    })),
+    ...Object.entries(scenario.failed_capabilities ?? {}).flatMap(([id, list]) => list.map(key => ({
+      key: `cap:${id}:${key}`, label: `${id} · ${capabilityLabels[key]} failure`,
+      remove: () => {
+        const nextList = list.filter(x => x !== key);
+        const failed = { ...(scenario.failed_capabilities ?? {}) };
+        if (nextList.length) failed[id] = nextList; else delete failed[id];
+        change({ ...scenario, id: 'custom', failed_capabilities: failed });
+      },
+    }))),
+    ...Object.entries(scenario.speed_factors ?? {}).map(([id, value]) => ({
+      key: `spd:${id}`, label: `${scenarioLabel(id)} · ${value}% of baseline travel time`,
+      remove: () => {
+        const factors = { ...(scenario.speed_factors ?? {}) };
+        delete factors[id];
+        change({ ...scenario, id: 'custom', speed_factors: factors });
+      },
+    })),
   ];
   return <section className="panel work-panel scenario-lab" aria-label="Scenario controls">
     <div className="work-heading"><h2>Build a disruption</h2>
@@ -72,7 +96,9 @@ export function ScenarioLab({ snapshot, scenario, report, change, preview }: {
       {kind === 'slowdown' && <label>Travel time (%)<input type="number" min="100" max="1000" step="1" required value={factor} onChange={event => setFactor(Number(event.target.value))} /></label>}
       <button className="button primary" type="submit" disabled={!active}>Add disruption</button>
     </form></div>
-    {provisions.length > 0 && <ul className="disruptions">{provisions.map(item => <li key={item}>{item}</li>)}</ul>}
+    {provisions.length > 0 && <ul className="disruptions">{provisions.map(item => <li key={item.key}><span>{item.label}</span>{' '}
+      <button type="button" className="text-button remove-disruption" aria-label={`Remove ${item.label}`} onClick={item.remove}>Remove</button>
+    </li>)}</ul>}
     {report && <section className="scenario-impact" aria-label="Impact comparison">
       <div className="scenario-impact-heading"><div><div className="eyebrow">Impact comparison</div><h3>Residents in confirmed coverage</h3></div>
         {changed && <button className="button subtle" onClick={preview}>Show on coverage map <Icon name="arrow" size={15} /></button>}
@@ -89,6 +115,12 @@ export function ScenarioLab({ snapshot, scenario, report, change, preview }: {
       <span><strong>{report.comparison.newlyUnderserved.length}</strong> newly outside confirmed coverage</span>
       <span><strong>{report.comparison.disconnected.length}</strong> without a modelled road route</span>
       </div>
+      {changed && <p className="small scenario-plain-note">
+        Hypothetical model only: {report.comparison.newlyUnderserved.length === 0
+          ? 'no additional villages lose confirmed coverage under this change.'
+          : `${report.comparison.newlyUnderserved.length} ${report.comparison.newlyUnderserved.length === 1 ? 'village loses' : 'villages lose'} confirmed coverage (${number.format(Math.abs(report.comparison.confirmedPopulationDelta))} fewer residents covered).`}
+        {' '}Published community records are unaffected.
+      </p>}
       {!!report.comparison.newlyUnderserved.length && <details className="affected-villages">
         <summary>Villages losing confirmed coverage</summary>
         <ul>{report.comparison.newlyUnderserved.map(row => <li key={row.village}>

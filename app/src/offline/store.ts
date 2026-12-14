@@ -2,7 +2,7 @@ import { verify, type ReadyPackage, type StoredPackage } from './package';
 
 export interface RegistryChange {
   facility: string; field: string; before: unknown; after: unknown;
-  reviewedAt: string; reason: string; revision: number;
+  reviewedAt: string; reason: string; revision: number; note?: string;
 }
 export interface Slot {
   remote?: StoredPackage; previous?: StoredPackage; highest?: { version: number; digest: string };
